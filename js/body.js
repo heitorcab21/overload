@@ -416,11 +416,13 @@ export function bodyComposition(p = profile(), strength = overallStrength(p), no
 }
 
 // ---------- Meta de gordura ----------
-// Faixas do American Council on Exercise (ACE): gordura essencial, atletas, boa forma, média e obesidade.
-// Nomes do app: muito baixo, atlético, muito bom, levemente acima e alto. [chave, de, até] em %; a última vai até 60.
+// Faixas baseadas nas do American Council on Exercise (ACE): gordura essencial, atletas, boa forma, média e obesidade,
+// com o limite entre atleta e boa forma 1 ponto abaixo (13% nos homens e 20% nas mulheres já contam como definido).
+// Nomes do app: muito baixo, atleta profissional, definido ou atlético, levemente acima e alto.
+// [chave, de, até] em %; a última vai até 60.
 export const BF_BANDS = {
-  m: [['essential', 2, 5], ['athletic', 6, 13], ['fit', 14, 17], ['above', 18, 24], ['high', 25, 60]],
-  f: [['essential', 10, 13], ['athletic', 14, 20], ['fit', 21, 24], ['above', 25, 31], ['high', 32, 60]],
+  m: [['essential', 2, 5], ['athletic', 6, 12], ['fit', 13, 17], ['above', 18, 24], ['high', 25, 60]],
+  f: [['essential', 10, 13], ['athletic', 14, 19], ['fit', 20, 24], ['above', 25, 31], ['high', 32, 60]],
 };
 /** Menor meta aceita: o começo da gordura essencial. */
 export const bfGoalMin = sex => BF_BANDS[sex === 'f' ? 'f' : 'm'][0][1];
@@ -432,7 +434,7 @@ export function bfBand(sex, bf) {
   return bands[0][0];
 }
 
-/** Meta sugerida quando a pessoa ainda não escolheu: o topo da faixa "muito bom" ou, já nela ou abaixo, o topo da atlética. */
+/** Meta sugerida quando a pessoa ainda não escolheu: o topo da faixa "definido" ou, já nela ou abaixo, o topo da de atleta. */
 export function bfGoalDefault(sex, bf) {
   const b = Object.fromEntries(BF_BANDS[sex === 'f' ? 'f' : 'm'].map(([k, lo, hi]) => [k, hi]));
   return bf > b.fit + 0.5 ? b.fit : Math.min(Math.round(bf), b.athletic);

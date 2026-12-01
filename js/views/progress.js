@@ -517,11 +517,11 @@ function bodyCard() {
 // ---------- Meta de gordura ----------
 // Abaixo do "Seu corpo": a pessoa escolhe o percentual que quer e vê o peso para chegar lá mantendo a massa magra.
 
-const BAND_NAME = () => ({ essential: t('Muito baixo'), athletic: t('Atlético'), fit: t('Muito bom'), above: t('Levemente acima'), high: t('Alto') });
+const BAND_NAME = () => ({ essential: t('Muito baixo'), athletic: t('Atleta profissional'), fit: t('Definido ou atlético'), above: t('Levemente acima'), high: t('Alto') });
 const BAND_TIP = () => ({
   essential: t('Gordura essencial. Só por pouco tempo (competição); difícil e arriscado manter.'),
-  athletic: t('Baixo: músculos e abdômen bem definidos. Pede dieta e treino bem controlados.'),
-  fit: t('Saudável e fácil de manter: boa definição sem viver de dieta.'),
+  athletic: t('Nível de atleta profissional ou de palco: muito definido. Pede dieta e treino rigorosos; difícil de manter o ano todo.'),
+  fit: t('Abdômen aparecendo e boa forma. Saudável e dá para manter com bons hábitos, sem viver de dieta.'),
   above: t('Um pouco acima do ideal: saudável, mas com pouca definição.'),
   high: t('Gordura alta: perder gordura melhora a saúde.'),
 });
@@ -582,7 +582,7 @@ function fatGoalOut(p, c, goal) {
         <span class="grow"><span class="t">${names[k]} · ${bandRange(b, i === bands.length - 1)}</span><span class="d">${tips[k]}${tags ? `<br><b>${tags}</b>` : ''}</span></span>
       </button>`;
     }).join('')}</div>
-    <p class="small muted">${t('Faixas do American Council on Exercise (ACE). Tocar numa faixa põe a meta no topo dela.')}</p>
+    <p class="small muted">${t('Faixas baseadas nas do American Council on Exercise (ACE). Tocar numa faixa põe a meta no topo dela.')}</p>
     <p class="small muted">${t('Na prática, quem emagrece costuma perder um pouco de massa magra junto. Treinar pesado e comer proteína suficiente (cerca de 1,6 a 2,2 g por kg de peso por dia) ajuda a preservá-la. A gordura estimada tem margem de cerca de ±{e} pontos.', { e: fmt(c.margin) })}</p>`;
 }
 

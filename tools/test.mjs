@@ -639,10 +639,10 @@ eq(Math.round(body.deurenbergBodyFat('m', 25, 30) * 10) / 10, 20.7, 'Deurenberg'
   eq(g.weeks, [10, 19], 'de 10 a 19 semanas perdendo 1% a 0,5% do peso por semana');
   eq(body.fatGoalPlan(80, 64, 25).change > 0, true, 'meta acima do atual: ganharia gordura');
   eq([body.bfBand('m', 12), body.bfBand('m', 13.6), body.bfBand('m', 16), body.bfBand('m', 20), body.bfBand('m', 30)],
-    ['athletic', 'athletic', 'fit', 'above', 'high'], 'faixas dos homens');
-  eq([body.bfBand('f', 12), body.bfBand('f', 18), body.bfBand('f', 22), body.bfBand('f', 28), body.bfBand('f', 35)],
-    ['essential', 'athletic', 'fit', 'above', 'high'], 'faixas das mulheres');
-  eq([body.bfGoalDefault('m', 22), body.bfGoalDefault('m', 15), body.bfGoalDefault('f', 30)], [17, 13, 24], 'meta sugerida');
+    ['athletic', 'fit', 'fit', 'above', 'high'], 'faixas dos homens: 13% já é definido');
+  eq([body.bfBand('f', 12), body.bfBand('f', 18), body.bfBand('f', 20), body.bfBand('f', 28), body.bfBand('f', 35)],
+    ['essential', 'athletic', 'fit', 'above', 'high'], 'faixas das mulheres: 20% já é definida');
+  eq([body.bfGoalDefault('m', 22), body.bfGoalDefault('m', 15), body.bfGoalDefault('f', 30)], [17, 12, 24], 'meta sugerida');
 }
 eq(body.strengthAdjustment(28, 90) < -2, true, 'forte e IMC alto: desconta gordura');
 eq(body.strengthAdjustment(22, 90), 0, 'IMC baixo: sem ajuste');
