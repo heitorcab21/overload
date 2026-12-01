@@ -531,7 +531,6 @@ const ui = {
   "normal": `normal`,
   "sobrepeso": `overweight`,
   "obesidade": `obesity`,
-  "Estimado pela fórmula da Marinha americana (cintura e pescoço). Margem de erro: cerca de ±{m} pontos.": `Estimated with the US Navy formula (waist and neck). Margin of error: about ±{m} points.`,
   "Estimado por IMC, idade e sexo (fórmula de Deurenberg). Margem de erro: cerca de ±{m} pontos.": `Estimated from BMI, age and sex (Deurenberg formula). Margin of error: about ±{m} points.`,
   "Inclui ajuste de {x} pontos pela sua força: quem é forte para o próprio peso tem mais músculo do que o IMC sugere.": `Includes a {x}-point adjustment for your strength: people who are strong for their weight carry more muscle than BMI suggests.`,
   "Informe cintura e pescoço para uma estimativa mais precisa.": `Enter your waist and neck for a more accurate estimate.`,
@@ -1502,6 +1501,9 @@ const ui = {
   "Confira: {x}.": "Check: {x}.",
   "Preencha pelo menos uma medida.": "Fill in at least one measurement.",
   "Medidas salvas.": "Measurements saved.",
+  "Junta as duas estimativas: suas medidas (fórmula da Marinha americana, {n}%) e peso, altura, idade e sexo (IMC, {m}%). Margem de erro: cerca de ±{e} pontos.": "Combines both estimates: your measurements (US Navy formula, {n}%) and weight, height, age and sex (BMI, {m}%). Margin of error: about ±{e} points.",
+  "Seu peso mudou {d} kg desde que você mediu a cintura, então as medidas contam menos. Meça de novo para ganhar precisão.": "Your weight changed {d} kg since you measured your waist, so the measurements count less. Measure again for more precision.",
+  "A cintura foi medida há {n} meses, então as medidas contam menos. Meça de novo para ganhar precisão.": "Your waist was measured {n} months ago, so the measurements count less. Measure again for more precision.",
   'Arquivo de backup inválido.': `Invalid backup file.`,
   'O arquivo do Google Drive está corrompido.': `The Google Drive file is corrupted.`,
 };
@@ -1621,7 +1623,7 @@ const help = [
     <p>On the <b>Progress</b> tab, the <b>Your body</b> card uses sex, age, height and weight (tap <b>Update</b> to change).</p>
     <ul class="errs">
       <li><b>Lean mass and fat mass</b> are the focus. <b>BMI</b> is shown only as a number: it does not separate muscle from fat.</li>
-      <li><b>Estimated body fat</b>: with waist and neck (and hips, for women), the app uses the US Navy formula (about 3 to 4 points of error). Without them, it uses BMI, age and sex (about 5 points) and subtracts up to 4 points if you are strong for your weight.</li>
+      <li><b>Estimated body fat</b>: the app combines two estimates. One comes from weight, height, age and sex (BMI, about 5 points of error, minus up to 4 points if you are strong for your weight). The other comes from waist and neck (and hips, for women), with the US Navy formula (about 3.5 points). Each one counts according to its precision: recent measurements count more, and as your weight changes after measuring, they count less. That is why changing only your weight also changes body fat.</li>
       <li><b>Body weight</b>: the chart sits right below the values. One entry per day.</li>
       <li><b>Measurements</b> (optional): under <b>Log</b>, waist, hips, chest, arm, thigh, calf and neck, with a tape measure. Leave blank what you didn't measure. Tap a measurement to see its chart. Waist, neck and hips also improve the body fat estimate.</li>
       <li><b>Strength level</b>: a <b>radar</b> with the 6 movement patterns (horizontal and vertical push and pull, squat and hip hinge). The left side is the front of the body and the right side the back: the shape shows imbalances. Tap an axis to see the exercise and your percentile. It is your <b>training level</b>: it comes from your sets in the last 60 days (equal sets count as reserve) and compares you with adults of the same sex, age and weight, using the Cooper Institute norms used by the ACSM. Top 10% = stronger than 90% of them.</li>

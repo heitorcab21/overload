@@ -613,6 +613,24 @@ eq(Math.round(body.navyBodyFat('m', 178, 85, 38)), 16, 'Marinha, homem');
 eq(Math.round(body.navyBodyFat('f', 165, 72, 32, 98)), 27, 'Marinha, mulher');
 eq(body.navyBodyFat('f', 165, 72, 32), null, 'mulher precisa do quadril');
 eq(Math.round(body.deurenbergBodyFat('m', 25, 30) * 10) / 10, 20.7, 'Deurenberg');
+{
+  // gordura: medidas e IMC juntos, cada um pelo peso da sua precisão
+  const now = new Date(2026, 10, 11);
+  const base = { sex: 'm', age: 30, height: 178, weight: 80, waist: 85, neck: 38,
+    weights: [{ date: new Date(2026, 10, 1).toISOString(), kg: 80 }], measures: [{ date: new Date(2026, 10, 1).toISOString(), waist: 85, neck: 38 }] };
+  const c = body.bodyComposition(base, null, now);
+  eq(c.method, 'mix', 'com medidas, junta as duas');
+  eq(c.share > 0.6 && c.share < 0.7, true, 'medida recente pesa ~2/3');
+  eq(c.bf > Math.min(c.navy, c.fromBmi) && c.bf < Math.max(c.navy, c.fromBmi), true, 'fica entre as duas');
+  const heavier = body.bodyComposition({ ...base, weight: 84, weights: [...base.weights, { date: now.toISOString(), kg: 84 }] }, null, now);
+  eq(heavier.bf > c.bf, true, 'mudar só o peso muda a gordura');
+  eq(heavier.share < c.share, true, 'depois de mudar o peso, as medidas pesam menos');
+  const lighter = body.bodyComposition({ ...base, weight: 76, weights: [...base.weights, { date: now.toISOString(), kg: 76 }] }, null, now);
+  eq(lighter.bf < c.bf, true, 'perder peso sem medir de novo baixa a gordura');
+  const old = body.bodyComposition(base, null, new Date(2027, 4, 1));
+  eq(old.share < c.share, true, 'medida antiga pesa menos');
+  eq(body.bodyComposition({ ...base, waist: null }, null, now).method, 'bmi', 'sem medidas, só o IMC');
+}
 eq(body.strengthAdjustment(28, 90) < -2, true, 'forte e IMC alto: desconta gordura');
 eq(body.strengthAdjustment(22, 90), 0, 'IMC baixo: sem ajuste');
 eq(body.strengthAdjustment(28, 40), 0, 'força abaixo da média: sem ajuste');

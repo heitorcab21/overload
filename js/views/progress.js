@@ -480,11 +480,18 @@ function bodyCard() {
   const strength = overallStrength(p);
   const c = bodyComposition(p, strength);
   const leanPct = Math.round(100 - c.bf);
-  const method = c.method === 'navy'
-    ? t('Estimado pela fórmula da Marinha americana (cintura e pescoço). Margem de erro: cerca de ±{m} pontos.', { m: fmt(c.margin) })
-    : `${t('Estimado por IMC, idade e sexo (fórmula de Deurenberg). Margem de erro: cerca de ±{m} pontos.', { m: fmt(c.margin) })}`
-      + (c.adj ? ` ${t('Inclui ajuste de {x} pontos pela sua força: quem é forte para o próprio peso tem mais músculo do que o IMC sugere.', { x: fmt1(c.adj) })}` : '')
+  const strong = c.adj ? ` ${t('Inclui ajuste de {x} pontos pela sua força: quem é forte para o próprio peso tem mais músculo do que o IMC sugere.', { x: fmt1(c.adj) })}` : '';
+  let method;
+  if (c.method === 'mix') {
+    const a = Math.round(c.share * 100);
+    method = t('Junta as duas estimativas: suas medidas (fórmula da Marinha americana, {n}%) e peso, altura, idade e sexo (IMC, {m}%). Margem de erro: cerca de ±{e} pontos.', { n: a, m: 100 - a, e: fmt(c.margin) }) + strong;
+    const g = c.age;
+    if (g && Math.abs(g.dkg) >= 1) method += ` ${ul(t('Seu peso mudou {d} kg desde que você mediu a cintura, então as medidas contam menos. Meça de novo para ganhar precisão.', { d: (g.dkg > 0 ? '+' : '') + fmt1(toW(g.dkg)) }))}`;
+    else if (g && g.days >= 60) method += ` ${t('A cintura foi medida há {n} meses, então as medidas contam menos. Meça de novo para ganhar precisão.', { n: Math.floor(g.days / 30.44) })}`;
+  } else {
+    method = t('Estimado por IMC, idade e sexo (fórmula de Deurenberg). Margem de erro: cerca de ±{m} pontos.', { m: fmt(c.margin) }) + strong
       + ` ${t('Informe cintura e pescoço para uma estimativa mais precisa.')}`;
+  }
   return `<div class="card stack">
     <div class="row between"><h3>${t('Seu corpo')}</h3><button class="btn sm ghost" data-act="editProfile">${t('Atualizar')}</button></div>
     <p class="small muted">${p.sex === 'm' ? t('Homem') : t('Mulher')} · ${t('{n} anos', { n: p.age })} · ${heightStr(p.height)} · ${fmt1(toW(p.weight))} ${wUnit()}</p>

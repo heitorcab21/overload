@@ -363,19 +363,54 @@ export function strengthAdjustment(bmiV, strengthPct) {
   return -4 * ((strengthPct - 50) / 50) * weight || 0;
 }
 
-/** Estimativa completa. method: 'navy' ou 'bmi'. */
-export function bodyComposition(p = profile(), strength = overallStrength(p)) {
+// Erro típico de cada estimativa, em pontos de gordura (desvio-padrão aproximado contra DEXA).
+const SE_NAVY = 3.5;
+const SE_BMI = 5;
+
+/**
+ * Quando a cintura atual foi medida e quanto o peso mudou desde então: { days, dkg }.
+ * Null quando não há data (medida antiga, anotada antes do histórico de medidas).
+ */
+export function waistAge(p, now = new Date()) {
+  const m = [...(p.measures || [])].reverse().find(x => x.waist != null && Math.abs(x.waist - p.waist) < 0.05);
+  if (!m) return null;
+  const at = new Date(m.date).getTime();
+  const end = new Date(at); end.setHours(23, 59, 59, 999);
+  const ws = p.weights || [];
+  const then = [...ws].reverse().find(w => new Date(w.date) <= end) || ws[0];
+  return { days: Math.max(0, (now - at) / 864e5), dkg: then ? p.weight - then.kg : 0 };
+}
+
+/**
+ * Estimativa completa. As duas fórmulas entram juntas, cada uma com o peso que a sua precisão merece
+ * (média ponderada pelo inverso da variância):
+ * - medidas (Marinha americana: cintura, pescoço, quadril e altura), erro de ~3,5 pontos quando recentes;
+ * - peso, altura, idade e sexo (IMC, Deurenberg, com o ajuste pela força), erro de ~5 pontos.
+ * Medidas antigas: a cintura (e o quadril) de hoje é projetada pelo peso que mudou desde a medida (~0,8 cm por kg na
+ * cintura), e o erro delas cresce com essa mudança (~0,5 ponto por kg) e com o tempo (~0,5 ponto por mês).
+ * Assim, mudar só o peso sempre mexe na estimativa, para o lado certo.
+ * method: 'mix' (as duas) ou 'bmi' (sem medidas).
+ */
+export function bodyComposition(p = profile(), strength = overallStrength(p), now = new Date()) {
   if (!p) return null;
   const b = bmi(p.weight, p.height);
-  const navy = navyBodyFat(p.sex, p.height, p.waist, p.neck, p.hip);
-  let bf, method, adj = 0, margin;
+  const adj = strengthAdjustment(b, strength?.pct);
+  const fromBmi = deurenbergBodyFat(p.sex, b, p.age) + adj;
+  // cintura e quadril de hoje, projetados pelo peso que mudou desde a medida (~0,8 e ~0,5 cm por kg)
+  const age = p.waist ? waistAge(p, now) : null;
+  const dkg = age?.dkg || 0;
+  const navy = navyBodyFat(p.sex, p.height, p.waist && p.waist + 0.8 * dkg, p.neck, p.hip && p.hip + 0.5 * dkg);
+  let bf = fromBmi, method = 'bmi', margin = SE_BMI, share = 0;
   if (navy != null && navy > 2 && navy < 60) {
-    bf = navy; method = 'navy'; margin = 3.5;
-  } else {
-    adj = strengthAdjustment(b, strength?.pct);
-    bf = deurenbergBodyFat(p.sex, b, p.age) + adj; method = 'bmi'; margin = 5;
+    const seNavy = Math.min(10, Math.hypot(SE_NAVY, 0.5 * dkg, 0.5 * (age ? age.days / 30.44 : 0)));
+    const wN = 1 / seNavy ** 2, wB = 1 / SE_BMI ** 2;
+    share = wN / (wN + wB);
+    bf = share * navy + (1 - share) * fromBmi;
+    // os erros das duas não são independentes: a margem não cai abaixo de 3 pontos
+    margin = Math.max(3, Math.round(2 / Math.sqrt(wN + wB)) / 2);
+    method = 'mix';
   }
   bf = Math.min(60, Math.max(p.sex === 'm' ? 3 : 8, bf));
   const fat = p.weight * bf / 100;
-  return { bmi: b, bmiClass: bmiClass(b), bf, method, adj, margin, fatKg: fat, leanKg: p.weight - fat };
+  return { bmi: b, bmiClass: bmiClass(b), bf, method, adj, margin, share, navy, fromBmi, age, fatKg: fat, leanKg: p.weight - fat };
 }

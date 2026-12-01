@@ -1,6 +1,6 @@
 // Service worker: deixa o Overload funcionando sem internet.
 // Ao publicar uma versão nova, troque o número abaixo para atualizar o cache dos aparelhos.
-const VERSION = 'v165';
+const VERSION = 'v166';
 
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
@@ -34,11 +34,23 @@ self.addEventListener('notificationclick', ev => {
   }));
 });
 
+// Manifest e ícones: sempre da rede (o cache só vale sem internet). O Android confere o manifest e os ícones
+// do app instalado de tempos em tempos; se viessem do cache, um ícone novo nunca chegaria ao celular.
+const FRESH = /(?:manifest\.webmanifest|\/icons\/[^/]+)$/;
+
 // Arquivos do próprio app: responde do cache na hora e atualiza em segundo plano.
 // Chamadas externas (IA) passam direto pela rede.
 self.addEventListener('fetch', ev => {
   const req = ev.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (FRESH.test(url.pathname)) {
+    ev.respondWith(fetch(req, { cache: 'no-cache' }).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
+      return res;
+    }).catch(() => caches.match(req, { ignoreSearch: true })));
+    return;
+  }
   ev.respondWith(
     caches.open(VERSION).then(async cache => {
       const cached = await cache.match(req, { ignoreSearch: true });

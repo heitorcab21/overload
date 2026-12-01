@@ -531,7 +531,6 @@ const ui = {
   "normal": `normal`,
   "sobrepeso": `sobrepeso`,
   "obesidade": `obesidad`,
-  "Estimado pela fórmula da Marinha americana (cintura e pescoço). Margem de erro: cerca de ±{m} pontos.": `Estimado con la fórmula de la Marina de EE. UU. (cintura y cuello). Margen de error: unos ±{m} puntos.`,
   "Estimado por IMC, idade e sexo (fórmula de Deurenberg). Margem de erro: cerca de ±{m} pontos.": `Estimado por IMC, edad y sexo (fórmula de Deurenberg). Margen de error: unos ±{m} puntos.`,
   "Inclui ajuste de {x} pontos pela sua força: quem é forte para o próprio peso tem mais músculo do que o IMC sugere.": `Incluye un ajuste de {x} puntos por tu fuerza: quien es fuerte para su peso tiene más músculo de lo que sugiere el IMC.`,
   "Informe cintura e pescoço para uma estimativa mais precisa.": `Indica cintura y cuello para una estimación más precisa.`,
@@ -1502,6 +1501,9 @@ const ui = {
   "Confira: {x}.": "Revisa: {x}.",
   "Preencha pelo menos uma medida.": "Completa al menos una medida.",
   "Medidas salvas.": "Medidas guardadas.",
+  "Junta as duas estimativas: suas medidas (fórmula da Marinha americana, {n}%) e peso, altura, idade e sexo (IMC, {m}%). Margem de erro: cerca de ±{e} pontos.": "Junta las dos estimaciones: tus medidas (fórmula de la Marina estadounidense, {n}%) y peso, altura, edad y sexo (IMC, {m}%). Margen de error: unos ±{e} puntos.",
+  "Seu peso mudou {d} kg desde que você mediu a cintura, então as medidas contam menos. Meça de novo para ganhar precisão.": "Tu peso cambió {d} kg desde que mediste la cintura, así que las medidas cuentan menos. Vuelve a medir para ganar precisión.",
+  "A cintura foi medida há {n} meses, então as medidas contam menos. Meça de novo para ganhar precisão.": "La cintura se midió hace {n} meses, así que las medidas cuentan menos. Vuelve a medir para ganar precisión.",
   'Arquivo de backup inválido.': `Archivo de copia no válido.`,
   'O arquivo do Google Drive está corrompido.': `El archivo de Google Drive está dañado.`,
 };
@@ -1621,7 +1623,7 @@ const help = [
     <p>En la pestaña <b>Progreso</b>, la tarjeta <b>Tu cuerpo</b> usa sexo, edad, altura y peso (toca <b>Actualizar</b> para cambiarlos).</p>
     <ul class="errs">
       <li><b>Masa magra y masa grasa</b> son el foco. El <b>IMC</b> aparece solo como número: no separa músculo de grasa.</li>
-      <li><b>Grasa estimada</b>: con cintura y cuello (y cadera, en mujeres), la app usa la fórmula de la Marina de EE. UU. (error de unos 3 a 4 puntos). Sin esas medidas, usa IMC, edad y sexo (unos 5 puntos) y descuenta hasta 4 puntos si eres fuerte para tu peso.</li>
+      <li><b>Grasa estimada</b>: la app junta dos estimaciones. Una viene del peso, la altura, la edad y el sexo (IMC, error de unos 5 puntos, con un descuento de hasta 4 puntos si eres fuerte para tu peso). La otra viene de la cintura y el cuello (y la cadera, para mujeres), con la fórmula de la Marina estadounidense (unos 3,5 puntos). Cada una cuenta según su precisión: las medidas recientes cuentan más y, a medida que tu peso cambia después de medir, cuentan menos. Por eso cambiar solo el peso también cambia la grasa.</li>
       <li><b>Peso corporal</b>: el gráfico está justo debajo de los valores. Un registro por día.</li>
       <li><b>Medidas</b> (opcionales): en <b>Anotar</b>, cintura, cadera, pecho, brazo, muslo, pantorrilla y cuello, con cinta. Deja en blanco lo que no mediste. Toca una medida para ver su gráfico. Cintura, cuello y cadera también mejoran la estimación de grasa.</li>
       <li><b>Nivel de fuerza</b>: un <b>radar</b> con los 6 patrones de movimiento (empuje y tracción horizontal y vertical, sentadilla y bisagra de cadera). A la izquierda la parte delantera del cuerpo y a la derecha la trasera: la forma muestra desequilibrios. Toca un eje para ver el ejercicio y tu top. Es tu <b>nivel de entreno</b>: sale de tus series de los últimos 60 días (series iguales cuentan como reserva) y te compara con adultos del mismo sexo, edad y peso, según las normas del Cooper Institute usadas por el ACSM. Top 10% = más fuerte que el 90% de ellos.</li>
