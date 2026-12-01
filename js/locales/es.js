@@ -1510,7 +1510,6 @@ const ui = {
   "Gordura essencial. Só por pouco tempo (competição); difícil e arriscado manter.": "Grasa esencial. Solo por poco tiempo (competición); difícil y arriesgado de mantener.",
   "Um pouco acima do ideal: saudável, mas com pouca definição.": "Un poco por encima de lo ideal: saludable, pero con poca definición.",
   "Gordura alta: perder gordura melhora a saúde.": "Grasa alta: perder grasa mejora la salud.",
-  "Escolha o percentual de gordura que quer alcançar. A conta mantém toda a sua massa magra atual ({x} kg).": "Elige el porcentaje de grasa que quieres alcanzar. La cuenta mantiene toda tu masa magra actual ({x} kg).",
   "Meta (%)": "Meta (%)",
   "Você já está em cerca de {g}%.": "Ya estás en cerca del {g}%.",
   "Para chegar a {g}%, você precisaria pesar {p}, perdendo {k} de gordura pura.": "Para llegar al {g}%, tendrías que pesar {p}, perdiendo {k} de grasa pura.",

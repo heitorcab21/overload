@@ -870,7 +870,10 @@ body.has-coach #view { padding-bottom: calc(var(--tab-h) + var(--safe-b) + 76px)
 .dur-line { margin: -6px 0 2px; }
 .plates { width: 100%; max-width: 528px; display: block; text-align: left; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; margin-bottom: 8px; font-size: .85rem; color: var(--muted); }
 .meas-block { margin-top: 6px; }
-.bfg-block { margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.bfg-block { padding-top: 12px; border-top: 1px solid var(--line); }
+/* "Seu corpo" um pouco mais compacto, para a meta de gordura aparecer mais cedo na tela */
+.body-card .tile { padding: 10px 14px; }
+.body-card .segbar { height: 24px; }
 .bf-essential { background: #8b5cf6; }
 .bf-athletic { background: var(--data); }
 .bf-fit { background: var(--good); }

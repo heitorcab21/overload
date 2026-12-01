@@ -492,7 +492,7 @@ function bodyCard() {
     method = t('Estimado por IMC, idade e sexo (fórmula de Deurenberg). Margem de erro: cerca de ±{m} pontos.', { m: fmt(c.margin) }) + strong
       + ` ${t('Informe cintura e pescoço para uma estimativa mais precisa.')}`;
   }
-  return `<div class="card stack">
+  return `<div class="card stack body-card">
     <div class="row between"><h3>${t('Seu corpo')}</h3><button class="btn sm ghost" data-act="editProfile">${t('Atualizar')}</button></div>
     <p class="small muted">${p.sex === 'm' ? t('Homem') : t('Mulher')} · ${t('{n} anos', { n: p.age })} · ${heightStr(p.height)} · ${fmt1(toW(p.weight))} ${wUnit()}</p>
     <div class="tiles">
@@ -537,7 +537,6 @@ function fatGoalBlock() {
   const goal = Math.max(bfGoalMin(p.sex), state.profile.bfGoal ?? bfGoalDefault(p.sex, c.bf));
   return `<div class="stack bfg-block" id="bfgCard">
     <b>${t('Meta de gordura')}</b>
-    <p class="small muted">${ul(t('Escolha o percentual de gordura que quer alcançar. A conta mantém toda a sua massa magra atual ({x} kg).', { x: fmt1(toW(c.leanKg)) }))}</p>
     ${stepper('bfGoal', goal, 1, t('Meta (%)'), bfGoalMin(p.sex), 'bfGoal').replace('data-change="bfGoal"', 'data-change="bfGoal" data-live')
       .replace(/<\/div>\s*$/, `<p class="bfg-res" id="bfgRes">${fatGoalRes(p, c, goal)}</p></div>`)}
     <div id="bfgOut">${fatGoalOut(p, c, goal)}</div>

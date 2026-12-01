@@ -1510,7 +1510,6 @@ const ui = {
   "Gordura essencial. Só por pouco tempo (competição); difícil e arriscado manter.": "Essential fat. Only for a short time (competition); hard and risky to maintain.",
   "Um pouco acima do ideal: saudável, mas com pouca definição.": "A little above ideal: healthy, but with little definition.",
   "Gordura alta: perder gordura melhora a saúde.": "High body fat: losing fat improves your health.",
-  "Escolha o percentual de gordura que quer alcançar. A conta mantém toda a sua massa magra atual ({x} kg).": "Choose the body fat percentage you want to reach. The math keeps all your current lean mass ({x} kg).",
   "Meta (%)": "Goal (%)",
   "Você já está em cerca de {g}%.": "You're already at about {g}%.",
   "Para chegar a {g}%, você precisaria pesar {p}, perdendo {k} de gordura pura.": "To reach {g}%, you would need to weigh {p}, losing {k} of pure fat.",
