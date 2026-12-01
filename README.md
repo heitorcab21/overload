@@ -39,7 +39,7 @@ Funciona no navegador do celular, pode ser instalado na tela inicial e roda sem 
 - **Nível de força** por exercício com as tabelas da Strength Level (89 exercícios), e **radar** com 6 padrões de movimento. O nível de treino compara com adultos em geral (normas do Cooper Institute, referência do ACSM) e a força máxima (1RM) com quem treina.
 - Toque numa fatia do radar para ver a carga que leva ao top % que você quiser.
 - **Composição corporal** (fórmula da Marinha americana ou pelo IMC, ajustada pela força) e gráfico do peso.
-- **Meta de gordura**: escolha o percentual e veja o peso para chegar lá mantendo a massa magra, com as faixas para homens e mulheres.
+- **Meta de gordura** (no cartão do corpo): escolha o percentual e veja o peso para chegar lá mantendo a massa magra, com as faixas para homens e mulheres.
 - **Medidas com fita** (opcionais): cintura, quadril, peito, braço, coxa, panturrilha e pescoço, com histórico e gráfico de cada uma.
 
 **Treinos e biblioteca**

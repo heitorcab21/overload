@@ -118,7 +118,6 @@ function render() {
     <div class="stack">
       ${strengthOverview()}
       ${bodyCard()}
-      ${fatGoalCard()}
       <div class="card stack">
         <div class="row between"><h3>${t('Este mês')}</h3><span class="small muted">${t('comparado ao mesmo período do mês passado')}</span></div>
         <div class="tiles">
@@ -506,6 +505,7 @@ function bodyCard() {
       <span class="seg-lean" style="width:${leanPct}%">${leanPct >= 18 ? `${leanPct}%` : ''}</span><span class="seg-fat" style="width:${100 - leanPct}%">${100 - leanPct >= 12 ? `${100 - leanPct}%` : ''}</span>
     </div>
     <div class="legend small"><span><i class="sw-lean"></i>${t('Massa magra')}</span><span><i class="sw-fat"></i>${t('Massa gorda')}</span></div>
+    ${fatGoalBlock()}
     ${weightBlock(p)}
     ${measuresBlock()}
     <p class="small muted">${method}</p>
@@ -515,7 +515,7 @@ function bodyCard() {
 }
 
 // ---------- Meta de gordura ----------
-// Abaixo do "Seu corpo": a pessoa escolhe o percentual que quer e vê o peso para chegar lá mantendo a massa magra.
+// Dentro do "Seu corpo", logo abaixo da barra de massa magra e gorda: a pessoa escolhe o percentual que quer e vê o peso para chegar lá mantendo a massa magra.
 
 const BAND_NAME = () => ({ essential: t('Muito baixo'), athletic: t('Atleta profissional'), fit: t('Definido ou atlético'), above: t('Levemente acima'), high: t('Alto') });
 const BAND_TIP = () => ({
@@ -530,13 +530,13 @@ const bandRange = ([, lo, hi], last) => (last ? `${lo}%+` : `${lo}–${hi}%`);
 // escala de 0 a 1 da barra (homens 3–35%, mulheres 10–45%)
 const scaleOf = sex => (sex === 'f' ? [10, 45] : [3, 35]);
 
-function fatGoalCard() {
+function fatGoalBlock() {
   const p = profile();
   if (!p) return '';
   const c = bodyComposition(p, overallStrength(p));
   const goal = Math.max(bfGoalMin(p.sex), state.profile.bfGoal ?? bfGoalDefault(p.sex, c.bf));
-  return `<div class="card stack" id="bfgCard">
-    <h3>${t('Meta de gordura')}</h3>
+  return `<div class="stack bfg-block" id="bfgCard">
+    <b>${t('Meta de gordura')}</b>
     <p class="small muted">${ul(t('Escolha o percentual de gordura que quer alcançar. A conta mantém toda a sua massa magra atual ({x} kg).', { x: fmt1(toW(c.leanKg)) }))}</p>
     ${stepper('bfGoal', goal, 1, t('Meta (%)'), bfGoalMin(p.sex), 'bfGoal').replace('data-change="bfGoal"', 'data-change="bfGoal" data-live')}
     <div id="bfgOut">${fatGoalOut(p, c, goal)}</div>
