@@ -414,3 +414,38 @@ export function bodyComposition(p = profile(), strength = overallStrength(p), no
   const fat = p.weight * bf / 100;
   return { bmi: b, bmiClass: bmiClass(b), bf, method, adj, margin, share, navy, fromBmi, age, fatKg: fat, leanKg: p.weight - fat };
 }
+
+// ---------- Meta de gordura ----------
+// Faixas do American Council on Exercise (ACE): gordura essencial, atletas, boa forma, média e obesidade.
+// Nomes do app: muito baixo, atlético, muito bom, levemente acima e alto. [chave, de, até] em %; a última vai até 60.
+export const BF_BANDS = {
+  m: [['essential', 2, 5], ['athletic', 6, 13], ['fit', 14, 17], ['above', 18, 24], ['high', 25, 60]],
+  f: [['essential', 10, 13], ['athletic', 14, 20], ['fit', 21, 24], ['above', 25, 31], ['high', 32, 60]],
+};
+/** Menor meta aceita: o começo da gordura essencial. */
+export const bfGoalMin = sex => BF_BANDS[sex === 'f' ? 'f' : 'm'][0][1];
+
+/** Faixa de um percentual (entre os inteiros de duas faixas, conta a de baixo até o próximo começar). */
+export function bfBand(sex, bf) {
+  const bands = BF_BANDS[sex === 'f' ? 'f' : 'm'];
+  for (let i = bands.length - 1; i >= 0; i--) if (bf >= bands[i][1]) return bands[i][0];
+  return bands[0][0];
+}
+
+/** Meta sugerida quando a pessoa ainda não escolheu: o topo da faixa "muito bom" ou, já nela ou abaixo, o topo da atlética. */
+export function bfGoalDefault(sex, bf) {
+  const b = Object.fromEntries(BF_BANDS[sex === 'f' ? 'f' : 'm'].map(([k, lo, hi]) => [k, hi]));
+  return bf > b.fit + 0.5 ? b.fit : Math.min(Math.round(bf), b.athletic);
+}
+
+/**
+ * Peso para chegar à meta mantendo toda a massa magra atual: peso = magra / (1 − meta).
+ * change < 0 = perder (kg de gordura); weeks = [rápido, devagar] perdendo 1% e 0,5% do peso por semana.
+ */
+export function fatGoalPlan(weight, leanKg, goalPct) {
+  const target = leanKg / (1 - goalPct / 100);
+  const change = target - weight;
+  const lose = -change;
+  const weeks = lose > 0.05 ? [Math.ceil(lose / (weight * 0.01)), Math.ceil(lose / (weight * 0.005))] : null;
+  return { target, change, weeks };
+}

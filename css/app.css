@@ -870,6 +870,26 @@ body.has-coach #view { padding-bottom: calc(var(--tab-h) + var(--safe-b) + 76px)
 .dur-line { margin: -6px 0 2px; }
 .plates { width: 100%; max-width: 528px; display: block; text-align: left; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; margin-bottom: 8px; font-size: .85rem; color: var(--muted); }
 .meas-block { margin-top: 6px; }
+.bf-essential { background: #8b5cf6; }
+.bf-athletic { background: var(--data); }
+.bf-fit { background: var(--good); }
+.bf-above { background: #e0b23a; }
+.bf-high { background: #eb6834; }
+.bfg-res { font-size: 1rem; margin: 2px 0 0; }
+.bfg-warn { color: #eb6834; margin: 0; }
+.bfg-scale { position: relative; padding: 22px 0 4px; margin: 4px 6px 0; }
+.bfg-bar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
+.bfg-mark { position: absolute; top: 0; bottom: 0; width: 0; font-style: normal; }
+.bfg-mark::after { content: ''; position: absolute; left: -1.5px; top: 18px; bottom: 18px; width: 3px; border-radius: 2px; background: var(--ink); }
+.bfg-mark span { position: absolute; top: 0; transform: translateX(-50%); font-size: .72rem; font-weight: 700; white-space: nowrap; color: var(--ink); }
+.bfg-mark.goal::after { background: none; border-left: 2px dashed var(--ink); width: 0; left: -1px; top: 18px; bottom: 16px; }
+.bfg-mark.goal span { top: auto; bottom: 0; color: var(--muted); }
+.bfg-scale { padding-bottom: 26px; }
+.bfg-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; margin-top: 4px; align-self: flex-start; }
+.bfg-band { align-items: flex-start; gap: 10px; text-align: left; }
+.bfg-band .t { display: block; font-weight: 600; }
+.bfg-band .d { display: block; font-size: .82rem; color: var(--muted); }
+.bfg-band.on { outline: 2px solid var(--data); outline-offset: -2px; border-radius: 10px; }
 .plates b { color: var(--ink); font-weight: 700; }
 .dur-sub { display: block; font-size: .8rem; font-weight: 500; color: var(--muted); margin-top: 2px; }
 .day-line { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; }

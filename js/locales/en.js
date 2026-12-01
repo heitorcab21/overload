@@ -1504,6 +1504,31 @@ const ui = {
   "Junta as duas estimativas: suas medidas (fórmula da Marinha americana, {n}%) e peso, altura, idade e sexo (IMC, {m}%). Margem de erro: cerca de ±{e} pontos.": "Combines both estimates: your measurements (US Navy formula, {n}%) and weight, height, age and sex (BMI, {m}%). Margin of error: about ±{e} points.",
   "Seu peso mudou {d} kg desde que você mediu a cintura, então as medidas contam menos. Meça de novo para ganhar precisão.": "Your weight changed {d} kg since you measured your waist, so the measurements count less. Measure again for more precision.",
   "A cintura foi medida há {n} meses, então as medidas contam menos. Meça de novo para ganhar precisão.": "Your waist was measured {n} months ago, so the measurements count less. Measure again for more precision.",
+  "Meta de gordura": "Body fat goal",
+  "Muito baixo": "Very low",
+  "Atlético": "Athletic",
+  "Muito bom": "Very good",
+  "Levemente acima": "Slightly above",
+  "Gordura essencial. Só por pouco tempo (competição); difícil e arriscado manter.": "Essential fat. Only for a short time (competition); hard and risky to maintain.",
+  "Baixo: músculos e abdômen bem definidos. Pede dieta e treino bem controlados.": "Low: well-defined muscles and abs. Needs tightly controlled diet and training.",
+  "Saudável e fácil de manter: boa definição sem viver de dieta.": "Healthy and easy to maintain: good definition without living on a diet.",
+  "Um pouco acima do ideal: saudável, mas com pouca definição.": "A little above ideal: healthy, but with little definition.",
+  "Gordura alta: perder gordura melhora a saúde.": "High body fat: losing fat improves your health.",
+  "Escolha o percentual de gordura que quer alcançar. A conta mantém toda a sua massa magra atual ({x} kg).": "Choose the body fat percentage you want to reach. The math keeps all your current lean mass ({x} kg).",
+  "Meta (%)": "Goal (%)",
+  "Você já está em cerca de {g}%.": "You're already at about {g}%.",
+  "Para chegar a {g}%, você precisaria pesar {p}: perder {k} de gordura.": "To reach {g}%, you would need to weigh {p}: lose {k} of fat.",
+  "Você já está abaixo de {g}%. Para chegar lá, ganharia {k} de gordura (pesando {p}).": "You're already below {g}%. To get there, you would gain {k} of fat (weighing {p}).",
+  "Perdendo de 0,5% a 1% do peso por semana (ritmo que preserva músculo): cerca de {n} semana.": "Losing 0.5% to 1% of your weight per week (a pace that preserves muscle): about {n} week.",
+  "Perdendo de 0,5% a 1% do peso por semana (ritmo que preserva músculo): cerca de {n} semanas.": "Losing 0.5% to 1% of your weight per week (a pace that preserves muscle): about {n} weeks.",
+  "Perdendo de 0,5% a 1% do peso por semana (ritmo que preserva músculo): de {a} a {b} semanas.": "Losing 0.5% to 1% of your weight per week (a pace that preserves muscle): {a} to {b} weeks.",
+  "Essa meta está na faixa de gordura essencial: dá para chegar por pouco tempo, mas não é para manter.": "This goal is in the essential fat range: you can get there for a short time, but it isn't meant to be maintained.",
+  "Você: {a}%. Meta: {b}%.": "You: {a}%. Goal: {b}%.",
+  "Você": "You",
+  "você está aqui": "you are here",
+  "sua meta": "your goal",
+  "Faixas do American Council on Exercise (ACE). Tocar numa faixa põe a meta no topo dela.": "Ranges from the American Council on Exercise (ACE). Tapping a range sets your goal to its top.",
+  "Na prática, quem emagrece costuma perder um pouco de massa magra junto. Treinar pesado e comer proteína suficiente (cerca de 1,6 a 2,2 g por kg de peso por dia) ajuda a preservá-la. A gordura estimada tem margem de cerca de ±{e} pontos.": "In practice, people who lose weight usually lose a little lean mass too. Training hard and eating enough protein (about 1.6 to 2.2 g per kg of body weight per day) helps preserve it. The body fat estimate has a margin of about ±{e} points.",
   'Arquivo de backup inválido.': `Invalid backup file.`,
   'O arquivo do Google Drive está corrompido.': `The Google Drive file is corrupted.`,
 };
@@ -1625,6 +1650,7 @@ const help = [
       <li><b>Lean mass and fat mass</b> are the focus. <b>BMI</b> is shown only as a number: it does not separate muscle from fat.</li>
       <li><b>Estimated body fat</b>: the app combines two estimates. One comes from weight, height, age and sex (BMI, about 5 points of error, minus up to 4 points if you are strong for your weight). The other comes from waist and neck (and hips, for women), with the US Navy formula (about 3.5 points). Each one counts according to its precision: recent measurements count more, and as your weight changes after measuring, they count less. That is why changing only your weight also changes body fat.</li>
       <li><b>Body weight</b>: the chart sits right below the values. One entry per day.</li>
+      <li><b>Body fat goal</b>: below "Your body", choose the percentage you want to reach. The app shows the weight to get there while keeping all your current lean mass, how many kg of fat to lose and in how many weeks, at a pace that preserves muscle. The ranges (very low, athletic, very good, slightly above and high) differ for men and women; tap one to use it as your goal.</li>
       <li><b>Measurements</b> (optional): under <b>Log</b>, waist, hips, chest, arm, thigh, calf and neck, with a tape measure. Leave blank what you didn't measure. Tap a measurement to see its chart. Waist, neck and hips also improve the body fat estimate.</li>
       <li><b>Strength level</b>: a <b>radar</b> with the 6 movement patterns (horizontal and vertical push and pull, squat and hip hinge). The left side is the front of the body and the right side the back: the shape shows imbalances. Tap an axis to see the exercise and your percentile. It is your <b>training level</b>: it comes from your sets in the last 60 days (equal sets count as reserve) and compares you with adults of the same sex, age and weight, using the Cooper Institute norms used by the ACSM. Top 10% = stronger than 90% of them.</li>
       <li>Tap the card to see each exercise, grouped by movement pattern, and <b>Check any exercise</b> to see your percentile instantly, without saving. Compound exercises for each pattern count, including machines, cables and push-ups, each compared with its own Strength Level table (millions of logged lifts); isolation moves (leg extensions, flyes, triceps, calves, abs) also get a level but stay off the radar.</li>

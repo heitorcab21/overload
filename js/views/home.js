@@ -353,7 +353,7 @@ export function buildSummary() {
   const p = profile();
   if (p) {
     const c = bodyComposition(p, overallStrength(p));
-    L.push('', 'PERFIL:', `- ${p.sex === 'm' ? 'homem' : 'mulher'}, ${p.age} anos, ${heightStr(p.height)}, ${kg(p.weight)}, gordura estimada ${Math.round(c.bf)}%, massa magra ${kg(Math.round(c.leanKg))}`);
+    L.push('', 'PERFIL:', `- ${p.sex === 'm' ? 'homem' : 'mulher'}, ${p.age} anos, ${heightStr(p.height)}, ${kg(p.weight)}, gordura estimada ${Math.round(c.bf)}%, massa magra ${kg(Math.round(c.leanKg))}${p.bfGoal ? `, meta de gordura ${p.bfGoal}%` : ''}`);
     const lv = Object.values(state.exercises).map(ex => [ex, strengthLevel(ex, p)]).filter(([, l]) => l.top);
     if (lv.length) L.push('NÍVEL DE FORÇA (top % entre praticantes do mesmo sexo, idade e peso):', ...lv.map(([ex, l]) => `- ${ex.name}: top ${l.top}% (1RM estimado ${kg(Math.round(l.oneRM))})`));
   }

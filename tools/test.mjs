@@ -631,6 +631,19 @@ eq(Math.round(body.deurenbergBodyFat('m', 25, 30) * 10) / 10, 20.7, 'Deurenberg'
   eq(old.share < c.share, true, 'medida antiga pesa menos');
   eq(body.bodyComposition({ ...base, waist: null }, null, now).method, 'bmi', 'sem medidas, só o IMC');
 }
+{
+  // meta de gordura: mantém a massa magra
+  const g = body.fatGoalPlan(80, 64, 12); // 16 kg de gordura (20%) → 12%
+  eq(Math.round(g.target * 10) / 10, 72.7, 'peso para 12% mantendo 64 kg de massa magra');
+  eq(Math.round(g.change * 10) / 10, -7.3, 'perder 7,3 kg de gordura');
+  eq(g.weeks, [10, 19], 'de 10 a 19 semanas perdendo 1% a 0,5% do peso por semana');
+  eq(body.fatGoalPlan(80, 64, 25).change > 0, true, 'meta acima do atual: ganharia gordura');
+  eq([body.bfBand('m', 12), body.bfBand('m', 13.6), body.bfBand('m', 16), body.bfBand('m', 20), body.bfBand('m', 30)],
+    ['athletic', 'athletic', 'fit', 'above', 'high'], 'faixas dos homens');
+  eq([body.bfBand('f', 12), body.bfBand('f', 18), body.bfBand('f', 22), body.bfBand('f', 28), body.bfBand('f', 35)],
+    ['essential', 'athletic', 'fit', 'above', 'high'], 'faixas das mulheres');
+  eq([body.bfGoalDefault('m', 22), body.bfGoalDefault('m', 15), body.bfGoalDefault('f', 30)], [17, 13, 24], 'meta sugerida');
+}
 eq(body.strengthAdjustment(28, 90) < -2, true, 'forte e IMC alto: desconta gordura');
 eq(body.strengthAdjustment(22, 90), 0, 'IMC baixo: sem ajuste');
 eq(body.strengthAdjustment(28, 40), 0, 'força abaixo da média: sem ajuste');

@@ -1,7 +1,7 @@
 // Progresso: números do período, séries por semana, evolução por exercício e histórico.
 import { state, save } from '../store.js';
 import { $, esc, fmt, setStr, compact, icon, actions, changes, submits, sheet, closeSheet, fmtDate, stepper, toast, meter, kg } from '../ui.js';
-import { profile, bodyComposition, overallStrength, strengthLevel, quickLevel, STRENGTH_LIFTS } from '../body.js';
+import { profile, bodyComposition, overallStrength, strengthLevel, quickLevel, STRENGTH_LIFTS, BF_BANDS, bfBand, bfGoalMin, bfGoalDefault, fatGoalPlan } from '../body.js';
 import { route, go, rerender } from '../router.js';
 import { GROUPS, LIB, LIB_BY_ID, exName, routineName, loadHint } from '../data.js';
 import { exPack } from '../i18n.js';
@@ -118,6 +118,7 @@ function render() {
     <div class="stack">
       ${strengthOverview()}
       ${bodyCard()}
+      ${fatGoalCard()}
       <div class="card stack">
         <div class="row between"><h3>${t('Este mês')}</h3><span class="small muted">${t('comparado ao mesmo período do mês passado')}</span></div>
         <div class="tiles">
@@ -513,6 +514,100 @@ function bodyCard() {
   </div>`;
 }
 
+// ---------- Meta de gordura ----------
+// Abaixo do "Seu corpo": a pessoa escolhe o percentual que quer e vê o peso para chegar lá mantendo a massa magra.
+
+const BAND_NAME = () => ({ essential: t('Muito baixo'), athletic: t('Atlético'), fit: t('Muito bom'), above: t('Levemente acima'), high: t('Alto') });
+const BAND_TIP = () => ({
+  essential: t('Gordura essencial. Só por pouco tempo (competição); difícil e arriscado manter.'),
+  athletic: t('Baixo: músculos e abdômen bem definidos. Pede dieta e treino bem controlados.'),
+  fit: t('Saudável e fácil de manter: boa definição sem viver de dieta.'),
+  above: t('Um pouco acima do ideal: saudável, mas com pouca definição.'),
+  high: t('Gordura alta: perder gordura melhora a saúde.'),
+});
+const BF_MAX = 45;
+const bandRange = ([, lo, hi], last) => (last ? `${lo}%+` : `${lo}–${hi}%`);
+// escala de 0 a 1 da barra (homens 3–35%, mulheres 10–45%)
+const scaleOf = sex => (sex === 'f' ? [10, 45] : [3, 35]);
+
+function fatGoalCard() {
+  const p = profile();
+  if (!p) return '';
+  const c = bodyComposition(p, overallStrength(p));
+  const goal = Math.max(bfGoalMin(p.sex), state.profile.bfGoal ?? bfGoalDefault(p.sex, c.bf));
+  return `<div class="card stack" id="bfgCard">
+    <h3>${t('Meta de gordura')}</h3>
+    <p class="small muted">${ul(t('Escolha o percentual de gordura que quer alcançar. A conta mantém toda a sua massa magra atual ({x} kg).', { x: fmt1(toW(c.leanKg)) }))}</p>
+    ${stepper('bfGoal', goal, 1, t('Meta (%)'), bfGoalMin(p.sex), 'bfGoal').replace('data-change="bfGoal"', 'data-change="bfGoal" data-live')}
+    <div id="bfgOut">${fatGoalOut(p, c, goal)}</div>
+  </div>`;
+}
+
+function fatGoalOut(p, c, goal) {
+  const bands = BF_BANDS[p.sex === 'f' ? 'f' : 'm'];
+  const plan = fatGoalPlan(p.weight, c.leanKg, goal);
+  const kgs = v => `${fmt1(toW(v))} ${wUnit()}`;
+  const g = fmt(goal);
+  let res;
+  if (Math.abs(plan.change) < 0.3) res = t('Você já está em cerca de {g}%.', { g });
+  else if (plan.change < 0) {
+    res = t('Para chegar a {g}%, você precisaria pesar {p}: perder {k} de gordura.', { g, p: `<b>${kgs(plan.target)}</b>`, k: `<b>${kgs(-plan.change)}</b>` });
+  } else {
+    res = t('Você já está abaixo de {g}%. Para chegar lá, ganharia {k} de gordura (pesando {p}).', { g, k: kgs(plan.change), p: kgs(plan.target) });
+  }
+  const time = plan.weeks ? `<p class="small muted">${plan.weeks[0] === plan.weeks[1]
+    ? tn(plan.weeks[0], 'Perdendo de 0,5% a 1% do peso por semana (ritmo que preserva músculo): cerca de {n} semana.', 'Perdendo de 0,5% a 1% do peso por semana (ritmo que preserva músculo): cerca de {n} semanas.')
+    : t('Perdendo de 0,5% a 1% do peso por semana (ritmo que preserva músculo): de {a} a {b} semanas.', { a: plan.weeks[0], b: plan.weeks[1] })}</p>` : '';
+  const goalBand = bfBand(p.sex, goal), curBand = bfBand(p.sex, c.bf);
+  const warn = goalBand === 'essential' ? `<p class="small bfg-warn">${t('Essa meta está na faixa de gordura essencial: dá para chegar por pouco tempo, mas não é para manter.')}</p>` : '';
+  const [lo, hi] = scaleOf(p.sex);
+  const pos = v => Math.max(0, Math.min(100, ((v - lo) / (hi - lo)) * 100)).toFixed(1);
+  const seg = bands.map(([k, a, b], i) => {
+    const from = Math.max(lo, i ? a : lo), to = Math.min(hi, i < bands.length - 1 ? bands[i + 1][1] : hi);
+    return to > from ? `<span class="bf-${k}" style="width:${(((to - from) / (hi - lo)) * 100).toFixed(1)}%"></span>` : '';
+  }).join('');
+  const names = BAND_NAME(), tips = BAND_TIP();
+  return `<p class="bfg-res">${res}</p>
+    ${time}${warn}
+    <div class="bfg-scale" role="img" aria-label="${esc(t('Você: {a}%. Meta: {b}%.', { a: fmt1(c.bf), b: g }))}">
+      <div class="bfg-bar">${seg}</div>
+      <i class="bfg-mark you" style="left:${pos(c.bf)}%"><span>${t('Você')}</span></i>
+      <i class="bfg-mark goal" style="left:${pos(goal)}%"><span>${t('Meta')}</span></i>
+    </div>
+    <div class="list bfg-bands">${bands.map((b, i) => {
+      const [k] = b;
+      const tags = [k === curBand ? t('você está aqui') : '', k === goalBand ? t('sua meta') : ''].filter(Boolean).join(' · ');
+      return `<button class="item bfg-band${k === goalBand ? ' on' : ''}" data-act="bfgPick" data-v="${Math.min(b[2], BF_MAX)}" aria-pressed="${k === goalBand}">
+        <i class="bfg-dot bf-${k}"></i>
+        <span class="grow"><span class="t">${names[k]} · ${bandRange(b, i === bands.length - 1)}</span><span class="d">${tips[k]}${tags ? `<br><b>${tags}</b>` : ''}</span></span>
+      </button>`;
+    }).join('')}</div>
+    <p class="small muted">${t('Faixas do American Council on Exercise (ACE). Tocar numa faixa põe a meta no topo dela.')}</p>
+    <p class="small muted">${t('Na prática, quem emagrece costuma perder um pouco de massa magra junto. Treinar pesado e comer proteína suficiente (cerca de 1,6 a 2,2 g por kg de peso por dia) ajuda a preservá-la. A gordura estimada tem margem de cerca de ±{e} pontos.', { e: fmt(c.margin) })}</p>`;
+}
+
+function setFatGoal(v) {
+  const p = profile();
+  if (!p) return;
+  const goal = Math.round(Math.max(bfGoalMin(p.sex), Math.min(BF_MAX, v)) * 2) / 2;
+  state.profile.bfGoal = goal;
+  save({ touch: false });
+  const out = $('#bfgOut');
+  if (out) out.innerHTML = fatGoalOut(p, bodyComposition(p, overallStrength(p)), goal);
+  return goal;
+}
+changes.bfGoal = (el, ev) => {
+  const v = Number(String(el.value).replace(',', '.'));
+  if (!(v > 0)) return;
+  const goal = setFatGoal(v);
+  if (ev?.type === 'change' && goal !== v) el.value = goal; // corrige o que passou do limite só ao sair do campo
+};
+actions.bfgPick = el => {
+  const goal = setFatGoal(Number(el.dataset.v));
+  const inp = $('#bfgCard input[name=bfGoal]');
+  if (inp) inp.value = goal;
+};
+
 // ---------- Peso corporal ----------
 
 function weightBlock(p) {
@@ -662,9 +757,9 @@ submits.saveProfile = form => {
     weights.push({ date: new Date().toISOString(), kg: weight });
   }
   state.profile = {
+    ...old,
     sex: form.sex.value, birthYear: new Date().getFullYear() - Math.round(age), height, weight,
     waist: n('waist', 40, 200, fromLen), neck: n('neck', 20, 70, fromLen), hip: n('hip', 50, 200, fromLen), weights: weights.slice(-200),
-    ...(old.measures ? { measures: old.measures } : {}),
   };
   // cintura, pescoço e quadril novos entram também no histórico das medidas
   const changed = Object.fromEntries(['waist', 'neck', 'hip'].filter(k => state.profile[k] != null && state.profile[k] !== old[k]).map(k => [k, state.profile[k]]));
