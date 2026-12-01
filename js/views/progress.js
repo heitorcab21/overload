@@ -538,23 +538,26 @@ function fatGoalBlock() {
   return `<div class="stack bfg-block" id="bfgCard">
     <b>${t('Meta de gordura')}</b>
     <p class="small muted">${ul(t('Escolha o percentual de gordura que quer alcançar. A conta mantém toda a sua massa magra atual ({x} kg).', { x: fmt1(toW(c.leanKg)) }))}</p>
-    ${stepper('bfGoal', goal, 1, t('Meta (%)'), bfGoalMin(p.sex), 'bfGoal').replace('data-change="bfGoal"', 'data-change="bfGoal" data-live')}
+    ${stepper('bfGoal', goal, 1, t('Meta (%)'), bfGoalMin(p.sex), 'bfGoal').replace('data-change="bfGoal"', 'data-change="bfGoal" data-live')
+      .replace(/<\/div>\s*$/, `<p class="bfg-res" id="bfgRes">${fatGoalRes(p, c, goal)}</p></div>`)}
     <div id="bfgOut">${fatGoalOut(p, c, goal)}</div>
   </div>`;
+}
+
+/** O resultado da meta, dentro do bloco do − e +: peso para chegar lá e quanto de gordura pura perder. */
+function fatGoalRes(p, c, goal) {
+  const plan = fatGoalPlan(p.weight, c.leanKg, goal);
+  const kgs = v => `${fmt1(toW(v))} ${wUnit()}`;
+  const g = fmt(goal);
+  if (Math.abs(plan.change) < 0.3) return t('Você já está em cerca de {g}%.', { g });
+  if (plan.change < 0) return t('Para chegar a {g}%, você precisaria pesar {p}, perdendo {k} de gordura pura.', { g, p: `<b>${kgs(plan.target)}</b>`, k: `<b>${kgs(-plan.change)}</b>` });
+  return t('Você já está abaixo de {g}%. Para chegar lá, ganharia {k} de gordura (pesando {p}).', { g, k: kgs(plan.change), p: kgs(plan.target) });
 }
 
 function fatGoalOut(p, c, goal) {
   const bands = BF_BANDS[p.sex === 'f' ? 'f' : 'm'];
   const plan = fatGoalPlan(p.weight, c.leanKg, goal);
-  const kgs = v => `${fmt1(toW(v))} ${wUnit()}`;
   const g = fmt(goal);
-  let res;
-  if (Math.abs(plan.change) < 0.3) res = t('Você já está em cerca de {g}%.', { g });
-  else if (plan.change < 0) {
-    res = t('Para chegar a {g}%, você precisaria pesar {p}: perder {k} de gordura.', { g, p: `<b>${kgs(plan.target)}</b>`, k: `<b>${kgs(-plan.change)}</b>` });
-  } else {
-    res = t('Você já está abaixo de {g}%. Para chegar lá, ganharia {k} de gordura (pesando {p}).', { g, k: kgs(plan.change), p: kgs(plan.target) });
-  }
   const time = plan.weeks ? `<p class="small muted">${plan.weeks[0] === plan.weeks[1]
     ? tn(plan.weeks[0], 'Perdendo de 0,5% a 1% do peso por semana (ritmo que preserva músculo): cerca de {n} semana.', 'Perdendo de 0,5% a 1% do peso por semana (ritmo que preserva músculo): cerca de {n} semanas.')
     : t('Perdendo de 0,5% a 1% do peso por semana (ritmo que preserva músculo): de {a} a {b} semanas.', { a: plan.weeks[0], b: plan.weeks[1] })}</p>` : '';
@@ -567,8 +570,7 @@ function fatGoalOut(p, c, goal) {
     return to > from ? `<span class="bf-${k}" style="width:${(((to - from) / (hi - lo)) * 100).toFixed(1)}%"></span>` : '';
   }).join('');
   const names = BAND_NAME(), tips = BAND_TIP();
-  return `<p class="bfg-res">${res}</p>
-    ${time}${warn}
+  return `${time}${warn}
     <div class="bfg-scale" role="img" aria-label="${esc(t('Você: {a}%. Meta: {b}%.', { a: fmt1(c.bf), b: g }))}">
       <div class="bfg-bar">${seg}</div>
       <i class="bfg-mark you" style="left:${pos(c.bf)}%"><span>${t('Você')}</span></i>
@@ -593,7 +595,9 @@ function setFatGoal(v) {
   state.profile.bfGoal = goal;
   save({ touch: false });
   const out = $('#bfgOut');
-  if (out) out.innerHTML = fatGoalOut(p, bodyComposition(p, overallStrength(p)), goal);
+  const c = bodyComposition(p, overallStrength(p));
+  if (out) out.innerHTML = fatGoalOut(p, c, goal);
+  if ($('#bfgRes')) $('#bfgRes').innerHTML = fatGoalRes(p, c, goal);
   return goal;
 }
 changes.bfGoal = (el, ev) => {

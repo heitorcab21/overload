@@ -876,7 +876,7 @@ body.has-coach #view { padding-bottom: calc(var(--tab-h) + var(--safe-b) + 76px)
 .bf-fit { background: var(--good); }
 .bf-above { background: #e0b23a; }
 .bf-high { background: #eb6834; }
-.bfg-res { font-size: 1rem; margin: 2px 0 0; }
+.stepper .bfg-res { grid-column: 1 / -1; text-align: center; font-size: 1.08rem; line-height: 1.4; margin: 4px 6px 6px; padding-top: 8px; border-top: 1px solid var(--line); }
 .bfg-warn { color: #eb6834; margin: 0; }
 .bfg-scale { position: relative; padding: 22px 0 4px; margin: 4px 6px 0; }
 .bfg-bar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }

@@ -1513,7 +1513,7 @@ const ui = {
   "Escolha o percentual de gordura que quer alcançar. A conta mantém toda a sua massa magra atual ({x} kg).": "Elige el porcentaje de grasa que quieres alcanzar. La cuenta mantiene toda tu masa magra actual ({x} kg).",
   "Meta (%)": "Meta (%)",
   "Você já está em cerca de {g}%.": "Ya estás en cerca del {g}%.",
-  "Para chegar a {g}%, você precisaria pesar {p}: perder {k} de gordura.": "Para llegar al {g}%, tendrías que pesar {p}: perder {k} de grasa.",
+  "Para chegar a {g}%, você precisaria pesar {p}, perdendo {k} de gordura pura.": "Para llegar al {g}%, tendrías que pesar {p}, perdiendo {k} de grasa pura.",
   "Você já está abaixo de {g}%. Para chegar lá, ganharia {k} de gordura (pesando {p}).": "Ya estás por debajo del {g}%. Para llegar, ganarías {k} de grasa (pesando {p}).",
   "Perdendo de 0,5% a 1% do peso por semana (ritmo que preserva músculo): cerca de {n} semana.": "Perdiendo del 0,5% al 1% del peso por semana (ritmo que preserva músculo): cerca de {n} semana.",
   "Perdendo de 0,5% a 1% do peso por semana (ritmo que preserva músculo): cerca de {n} semanas.": "Perdiendo del 0,5% al 1% del peso por semana (ritmo que preserva músculo): cerca de {n} semanas.",
