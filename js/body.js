@@ -418,7 +418,7 @@ export function bodyComposition(p = profile(), strength = overallStrength(p), no
 // ---------- Meta de gordura ----------
 // Faixas baseadas nas do American Council on Exercise (ACE): gordura essencial, atletas, boa forma, média e obesidade,
 // com o limite entre atleta e boa forma 1 ponto abaixo (13% nos homens e 20% nas mulheres já contam como definido).
-// Nomes do app: muito baixo, atleta profissional, definido ou atlético, levemente acima e alto.
+// Nomes do app: muito baixo, atleta profissional, atlético, levemente acima e alto.
 // [chave, de, até] em %; a última vai até 60.
 export const BF_BANDS = {
   m: [['essential', 2, 5], ['athletic', 6, 12], ['fit', 13, 17], ['above', 18, 24], ['high', 25, 60]],

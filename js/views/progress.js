@@ -517,7 +517,7 @@ function bodyCard() {
 // ---------- Meta de gordura ----------
 // Dentro do "Seu corpo", logo abaixo da barra de massa magra e gorda: a pessoa escolhe o percentual que quer e vê o peso para chegar lá mantendo a massa magra.
 
-const BAND_NAME = () => ({ essential: t('Muito baixo'), athletic: t('Atleta profissional'), fit: t('Definido ou atlético'), above: t('Levemente acima'), high: t('Alto') });
+const BAND_NAME = () => ({ essential: t('Muito baixo'), athletic: t('Atleta profissional'), fit: t('Atlético'), above: t('Levemente acima'), high: t('Alto') });
 const BAND_TIP = () => ({
   essential: t('Gordura essencial. Só por pouco tempo (competição); difícil e arriscado manter.'),
   athletic: t('Nível de atleta profissional ou de palco: muito definido. Pede dieta e treino rigorosos; difícil de manter o ano todo.'),

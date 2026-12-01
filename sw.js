@@ -1,6 +1,6 @@
 // Service worker: deixa o Overload funcionando sem internet.
 // Ao publicar uma versão nova, troque o número abaixo para atualizar o cache dos aparelhos.
-const VERSION = 'v169';
+const VERSION = 'v170';
 
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
