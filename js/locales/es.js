@@ -1497,7 +1497,6 @@ const ui = {
   "{d} {u} desde {data}": "{d} {u} desde {data}",
   "Anotada em {data}. Meça de novo daqui a algumas semanas para ver a evolução.": "Anotada el {data}. Vuelve a medir en unas semanas para ver la evolución.",
   "Deixe em branco o que não mediu hoje. Em cinza, a última medida.": "Deja en blanco lo que no mediste hoy. En gris, la última medida.",
-  "Fita sem apertar, de preferência de manhã. Braço: contraído, na parte mais grossa. Peito: na altura dos mamilos, depois de soltar o ar. Coxa: no meio, em pé. Panturrilha: na parte mais grossa. Cintura: na altura do umbigo.": "Cinta sin apretar, de preferencia por la mañana. Brazo: contraído, en la parte más gruesa. Pecho: a la altura de los pezones, después de soltar el aire. Muslo: en el medio, de pie. Pantorrilla: en la parte más gruesa. Cintura: a la altura del ombligo.",
   "Confira: {x}.": "Revisa: {x}.",
   "Preencha pelo menos uma medida.": "Completa al menos una medida.",
   "Medidas salvas.": "Medidas guardadas.",
@@ -1528,6 +1527,53 @@ const ui = {
   "Nível de atleta profissional ou de palco: muito definido. Pede dieta e treino rigorosos; difícil de manter o ano todo.": "Nivel de atleta profesional o de escenario: muy definido. Pide dieta y entreno rigurosos; difícil de mantener todo el año.",
   "Abdômen aparecendo e boa forma. Saudável e dá para manter com bons hábitos, sem viver de dieta.": "Abdomen marcado y buena forma. Saludable y se mantiene con buenos hábitos, sin vivir a dieta.",
   "Faixas baseadas nas do American Council on Exercise (ACE). Tocar numa faixa põe a meta no topo dela.": "Rangos basados en los del American Council on Exercise (ACE). Tocar un rango pone la meta en su parte alta.",
+  "Fita sem apertar, de preferência de manhã. Braço: contraído, na parte mais grossa. Peito: na altura dos mamilos, depois de soltar o ar. Ombros: a volta na parte mais larga, braços relaxados. Coxa: no meio, em pé. Panturrilha: na parte mais grossa. Cintura: na altura do umbigo.": "Cinta sin apretar, de preferencia por la mañana. Brazo: contraído, en la parte más gruesa. Pecho: a la altura de los pezones, después de soltar el aire. Hombros: alrededor de la parte más ancha, brazos relajados. Muslo: en el medio, de pie. Pantorrilla: en la parte más gruesa. Cintura: a la altura del ombligo.",
+  "para o seu nível (top {n}%)": "para tu nivel (top {n}%)",
+  "para quem treina há {n} meses": "para quien entrena hace {n} meses",
+  "acima do esperado": "por encima de lo esperado",
+  "no ritmo": "a buen ritmo",
+  "abaixo do esperado": "por debajo de lo esperado",
+  "parado": "estancado",
+  "ao mês": "al mes",
+  "Nas últimas {n} semanas. Esperado {ref}: {a} a {b}% ao mês.": "En las últimas {n} semanas. Esperado {ref}: {a} a {b}% al mes.",
+  "cardio": "cardio",
+  "Constância": "Constancia",
+  "últimas {n} semanas": "últimas {n} semanas",
+  "{n} dias de treino nas últimas {w} semanas": "{n} días de entreno en las últimas {w} semanas",
+  "Só cardio": "Solo cardio",
+  "Últimas 4 semanas": "Últimas 4 semanas",
+  "{n}% do plano": "{n}% del plan",
+  "Média por semana": "Media por semana",
+  "Sequência": "Racha",
+  "semana na meta": "semana en la meta",
+  "semanas na meta": "semanas en la meta",
+  "semana treinando": "semana entrenando",
+  "semanas treinando": "semanas entrenando",
+  "Meta: {n} treinos por semana (definida em Metas). Conta um treino por dia.": "Meta: {n} entrenos por semana (definida en Metas). Cuenta un entreno por día.",
+  "Defina quantos treinos por semana em Metas para ver quanto do plano você cumpriu.": "Define cuántos entrenos por semana en Metas para ver cuánto del plan cumpliste.",
+  "Peso": "Peso",
+  "Gordura %": "Grasa %",
+  "Peso e composição": "Peso y composición",
+  "Em kg, desde {data}.": "En kg, desde el {data}.",
+  "Massa magra e gordura são estimadas em cada pesagem, pela mesma conta do cartão. Medir a cintura de vez em quando deixa as linhas mais precisas.": "La masa magra y la grasa se estiman en cada pesaje, con la misma cuenta de la tarjeta. Medir la cintura de vez en cuando hace las líneas más precisas.",
+  "braço": "brazo",
+  "panturrilha": "pantorrilla",
+  "pescoço": "cuello",
+  "Cintura ÷ altura": "Cintura ÷ altura",
+  "Abaixo de 0,40: muito baixa.": "Por debajo de 0,40: muy baja.",
+  "Saudável: abaixo de 0,50.": "Saludable: por debajo de 0,50.",
+  "Acima de 0,50: atenção à gordura na barriga.": "Por encima de 0,50: atención a la grasa abdominal.",
+  "Acima de 0,60: risco alto para a saúde.": "Por encima de 0,60: riesgo alto para la salud.",
+  "Cintura ÷ quadril": "Cintura ÷ cadera",
+  "Saudável: abaixo de {x} (OMS).": "Saludable: por debajo de {x} (OMS).",
+  "A partir de {x}, o risco para a saúde aumenta (OMS).": "A partir de {x}, el riesgo para la salud aumenta (OMS).",
+  "Ombros ÷ cintura": "Hombros ÷ cintura",
+  "Perto do \"V\" clássico (1,6).": "Cerca de la \"V\" clásica (1,6).",
+  "O \"V\" clássico é 1,6: ombros mais largos ou cintura mais fina sobem o número.": "La \"V\" clásica es 1,6: hombros más anchos o cintura más fina suben el número.",
+  "Braço, panturrilha e pescoço": "Brazo, pantorrilla y cuello",
+  "Equilibrados: o ideal clássico é os três iguais.": "Equilibrados: el ideal clásico es los tres iguales.",
+  "Ideal clássico: os três iguais. O {a} está {d} {u} atrás do {b}.": "Ideal clásico: los tres iguales. El {a} está {d} {u} por detrás del {b}.",
+  "Proporções": "Proporciones",
   'Arquivo de backup inválido.': `Archivo de copia no válido.`,
   'O arquivo do Google Drive está corrompido.': `El archivo de Google Drive está dañado.`,
 };
@@ -1648,7 +1694,10 @@ const help = [
     <ul class="errs">
       <li><b>Masa magra y masa grasa</b> son el foco. El <b>IMC</b> aparece solo como número: no separa músculo de grasa.</li>
       <li><b>Grasa estimada</b>: la app junta dos estimaciones. Una viene del peso, la altura, la edad y el sexo (IMC, error de unos 5 puntos, con un descuento de hasta 4 puntos si eres fuerte para tu peso). La otra viene de la cintura y el cuello (y la cadera, para mujeres), con la fórmula de la Marina estadounidense (unos 3,5 puntos). Cada una cuenta según su precisión: las medidas recientes cuentan más y, a medida que tu peso cambia después de medir, cuentan menos. Por eso cambiar solo el peso también cambia la grasa.</li>
-      <li><b>Peso corporal</b>: el gráfico está justo debajo de los valores. Un registro por día.</li>
+      <li><b>Peso y composición</b>: el gráfico del peso tiene chips para ver también la masa magra, la masa grasa y la grasa en %, estimadas en cada pesaje. Arriba, cuánto cambió cada una desde el primer pesaje del gráfico. Un registro de peso por día.</li>
+      <li><b>Proporciones</b>: con las medidas, la app muestra cintura ÷ altura (saludable por debajo de 0,5), cintura ÷ cadera (referencia de la OMS) y, para hombres, hombros ÷ cintura (la "V" clásica es 1,6) y brazo, pantorrilla y cuello (el ideal clásico es los tres iguales).</li>
+      <li><b>Ritmo de fuerza</b>: en la tarjeta de cada ejercicio en Progreso, cuánto sube tu fuerza estimada por mes en las últimas 12 semanas, comparado con lo esperado para tu nivel (cuanto más fuerte, más despacio se progresa). Es una referencia aproximada; la dieta para perder peso y las semanas de descanso bajan el ritmo.</li>
+      <li><b>Constancia</b>: en Progreso, un calendario de las últimas semanas con los días de entreno y de cardio, cuánto del plan cumpliste en las últimas 4 semanas y cuántas semanas seguidas cumples la meta de entrenos por semana (definida en Metas).</li>
       <li><b>Meta de grasa</b>: en la tarjeta "Tu cuerpo", justo debajo de la barra de masa magra y grasa, elige el porcentaje que quieres alcanzar. La app muestra el peso para llegar manteniendo toda tu masa magra actual, cuántos kg de grasa perder y en cuántas semanas, a un ritmo que preserva músculo. Los rangos (muy bajo, atleta profesional, atlético, ligeramente alto y alto) son distintos para hombres y mujeres; toca uno para usarlo como meta.</li>
       <li><b>Medidas</b> (opcionales): en <b>Anotar</b>, cintura, cadera, pecho, brazo, muslo, pantorrilla y cuello, con cinta. Deja en blanco lo que no mediste. Toca una medida para ver su gráfico. Cintura, cuello y cadera también mejoran la estimación de grasa.</li>
       <li><b>Nivel de fuerza</b>: un <b>radar</b> con los 6 patrones de movimiento (empuje y tracción horizontal y vertical, sentadilla y bisagra de cadera). A la izquierda la parte delantera del cuerpo y a la derecha la trasera: la forma muestra desequilibrios. Toca un eje para ver el ejercicio y tu top. Es tu <b>nivel de entreno</b>: sale de tus series de los últimos 60 días (series iguales cuentan como reserva) y te compara con adultos del mismo sexo, edad y peso, según las normas del Cooper Institute usadas por el ACSM. Top 10% = más fuerte que el 90% de ellos.</li>

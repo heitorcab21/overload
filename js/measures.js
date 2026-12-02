@@ -7,6 +7,7 @@ export const MEASURES = [
   ['waist', 'Cintura', 40, 200],
   ['hip', 'Quadril', 50, 200],
   ['chest', 'Peito', 50, 200],
+  ['shoulder', 'Ombros', 70, 180],
   ['arm', 'Braço', 15, 70],
   ['thigh', 'Coxa', 30, 100],
   ['calf', 'Panturrilha', 20, 70],

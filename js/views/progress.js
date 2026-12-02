@@ -12,6 +12,7 @@ import {
 import { columnChart, lineChart } from '../charts.js';
 import { imperial, toW, fromW, wUnit, toLen, fromLen, lenUnit, heightStr, ul } from '../units.js';
 import { MEASURES, measureOk, addMeasures, measureSeries, lastMeasures } from '../measures.js';
+import { bodyHistory, strengthRate, trainingMonths, expectedRate, rateVerdict, proportions, consistency } from '../metrics.js';
 
 
 // modo do gráfico de cada exercício: métrica (força ou volume) e período (por treino ou por mês)
@@ -127,6 +128,8 @@ function render() {
           <div class="tile"><span class="l">${t('Recordes no mês')}</span><span class="v">${monthPRCount(now)}</span></div>
         </div>
       </div>
+
+      ${consistencyCard()}
 
       <div class="card"><h3>${t('Séries por semana')}</h3>
         ${hasData ? '<div class="chart" id="weekChart"></div>' : `<p class="empty">${t('Registre seu primeiro treino para ver a evolução.')}</p>`}
@@ -283,7 +286,47 @@ function exEvoCard(ex, prog) {
       ${lv.top ? `<span class="top-chip">${t('Top {n}%', { n: lv.top })}</span>` : ''}
     </a>
     ${hist.length > 1 ? `<p class="small ${pct > 0 ? 'good-text' : 'muted'}">${pct > 0 ? t('+{n}% de força desde o primeiro treino', { n: pct }) : pct < 0 ? t('{n}% em relação ao primeiro treino', { n: pct }) : t('Mesma força do primeiro treino')}</p>` : ''}
+    ${rateLine(ex, lv)}
     ${prog.html}
+  </div>`;
+}
+
+/**
+ * Ritmo de ganho de força nas últimas 12 semanas, comparado com o esperado para o nível do exercício
+ * (ou, sem perfil, para o tempo de treino).
+ */
+function rateLine(ex, lv) {
+  if (ex.bw) return '';
+  const r = strengthRate(ex);
+  if (!r) return '';
+  const exp = expectedRate(lv?.pct, trainingMonths());
+  const v = rateVerdict(r.pct, exp.range);
+  const n1 = x => fmt(Math.round(x * 10) / 10);
+  const ref = exp.by === 'level' ? t('para o seu nível (top {n}%)', { n: lv.top }) : t('para quem treina há {n} meses', { n: Math.max(1, Math.round(trainingMonths())) });
+  const verdict = { above: t('acima do esperado'), ok: t('no ritmo'), below: t('abaixo do esperado'), flat: t('parado') }[v];
+  return `<p class="small rate-line"><span class="rate-v ${v}">${(r.pct > 0 ? '+' : '') + n1(r.pct)}% ${t('ao mês')} · ${verdict}</span>
+    <span class="muted">${t('Nas últimas {n} semanas. Esperado {ref}: {a} a {b}% ao mês.', { n: r.weeks, ref, a: n1(exp.range[0]), b: n1(exp.range[1]) })}</span></p>`;
+}
+
+// ---------- Constância: calendário das últimas semanas ----------
+
+function consistencyCard() {
+  if (!state.sessions.length && !(state.cardio || []).length) return '';
+  const c = consistency(new Date());
+  const L = c.last4;
+  const cells = c.cells.map(x => `<i class="cal-cell${x.w ? ' w' : x.c ? ' c' : ''}${x.future ? ' f' : ''}${x.today ? ' today' : ''}" title="${esc(fmtDate(x.date, false))}${x.w ? ` · ${t('treino')}` : x.c ? ` · ${t('cardio')}` : ''}"></i>`).join('');
+  const days = Array.from({ length: 7 }, (_, i) => new Date(2024, 0, 1 + i).toLocaleDateString(locale(), { weekday: 'narrow' })); // 1/1/2024 foi segunda
+  return `<div class="card stack">
+    <div class="row between"><h3>${t('Constância')}</h3><span class="small muted">${t('últimas {n} semanas', { n: c.weekly.length })}</span></div>
+    <div class="cal-wrap"><div class="cal-days small muted">${days.map(d => `<span>${d}</span>`).join('')}</div>
+      <div class="cal" role="img" aria-label="${esc(t('{n} dias de treino nas últimas {w} semanas', { n: c.weekly.reduce((a, b) => a + b, 0), w: c.weekly.length }))}">${cells}</div></div>
+    <div class="legend small"><span><i class="cal-cell w"></i>${t('Treino')}</span><span><i class="cal-cell c"></i>${t('Só cardio')}</span></div>
+    <div class="tiles cal-tiles">
+      <div class="tile"><span class="l">${t('Últimas 4 semanas')}</span><span class="v">${L.planned ? `${L.done}/${L.planned}` : L.done}</span><span class="small muted">${L.planned ? t('{n}% do plano', { n: Math.round((L.done / L.planned) * 100) }) : t('treinos')}</span></div>
+      <div class="tile"><span class="l">${t('Média por semana')}</span><span class="v">${fmt(Math.round(L.avg * 10) / 10)}</span><span class="small muted">${t('treinos')}</span></div>
+      <div class="tile"><span class="l">${t('Sequência')}</span><span class="v">${c.streak}</span><span class="small muted">${c.target ? tn(c.streak, 'semana na meta', 'semanas na meta') : tn(c.streak, 'semana treinando', 'semanas treinando')}</span></div>
+    </div>
+    <p class="small muted">${c.target ? t('Meta: {n} treinos por semana (definida em Metas). Conta um treino por dia.', { n: c.target }) : t('Defina quantos treinos por semana em Metas para ver quanto do plano você cumpriu.')}</p>
   </div>`;
 }
 
@@ -613,23 +656,46 @@ actions.bfgPick = el => {
 
 // ---------- Peso corporal ----------
 
+// Um gráfico só, com chips: peso, massa magra, massa gorda e gordura %. A composição é estimada em cada pesagem.
+let bwSel = 'w';
+const BW_SERIES = () => [['w', t('Peso')], ['lean', t('Massa magra')], ['fat', t('Massa gorda')], ['bf', t('Gordura %')]];
+
 function weightBlock(p) {
   const ws = (p.weights || []).slice(-30);
-  const chart = ws.length >= 2;
-  let delta = '';
-  if (chart) {
-    const d = Math.round((toW(ws.at(-1).kg) - toW(ws[0].kg)) * 10) / 10;
-    delta = ul(t('{d} kg desde {data}', { d: (d > 0 ? '+' : '') + fmt(d), data: fmtDate(ws[0].date, false) }));
+  if (ws.length < 2) {
+    return `<b>${t('Peso corporal')}</b>
+      <p class="small muted">${t('Atualize seu peso de vez em quando (por exemplo, toda semana, em jejum) para ver o gráfico.')}</p>`;
   }
-  return `<b>${t('Peso corporal')}</b>
-    ${chart ? `<p class="small muted">${delta}</p><div class="chart" id="bwChart"></div>` : `<p class="small muted">${t('Atualize seu peso de vez em quando (por exemplo, toda semana, em jejum) para ver o gráfico.')}</p>`}`;
+  const h = bodyHistory(p, overallStrength(p));
+  const a = h[0], b = h.at(-1);
+  const sg = v => { const x = Math.round(toW(v) * 10) / 10; return (x > 0 ? '+' : '') + x.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
+  return `<div class="stack bw-block" id="bwBlock">
+    <b>${t('Peso e composição')}</b>
+    <div class="bw-sum">
+      <span><small>${t('Peso')}</small><b>${sg(b.weight - a.weight)}</b></span>
+      <span><small>${t('Massa magra')}</small><b>${sg(b.lean - a.lean)}</b></span>
+      <span><small>${t('Massa gorda')}</small><b>${sg(b.fat - a.fat)}</b></span>
+    </div>
+    <p class="small muted">${ul(t('Em kg, desde {data}.', { data: fmtDate(a.date, false) }))}</p>
+    <div class="chips wrap">${BW_SERIES().map(([k, l]) => `<button class="chip${k === bwSel ? ' on' : ''}" data-act="bwPick" data-k="${k}" aria-pressed="${k === bwSel}">${l}</button>`).join('')}</div>
+    <div class="chart" id="bwChart"></div>
+    <p class="small muted">${t('Massa magra e gordura são estimadas em cada pesagem, pela mesma conta do cartão. Medir a cintura de vez em quando deixa as linhas mais precisas.')}</p>
+  </div>`;
 }
 function mountWeightChart() {
   const box = $('#bwChart');
-  const ws = (state.profile?.weights || []).slice(-30);
-  if (!box || ws.length < 2) return;
-  lineChart(box, ws.map(w => ({ label: fmtDate(w.date, false), value: toW(w.kg), tip: `${fmtDate(w.date)} · ${kg(w.kg)}` })), { unit: ` ${wUnit()}` });
+  const p = profile();
+  if (!box || !p || (p.weights || []).length < 2) return;
+  const h = bodyHistory(p, overallStrength(p));
+  const val = x => (bwSel === 'bf' ? Math.round(x.bf * 10) / 10 : Math.round(toW(bwSel === 'w' ? x.weight : x[bwSel]) * 10) / 10);
+  const unit = bwSel === 'bf' ? '%' : ` ${wUnit()}`;
+  lineChart(box, h.map(x => ({ label: fmtDate(x.date, false), value: val(x), tip: `${fmtDate(x.date)} · ${fmt(val(x))}${unit}` })), { unit });
 }
+actions.bwPick = el => {
+  bwSel = el.dataset.k;
+  for (const c of document.querySelectorAll('#bwBlock .chip')) { const on = c.dataset.k === bwSel; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); }
+  mountWeightChart();
+};
 
 // ---------- Medidas com fita ----------
 // Opcionais. Um chip por medida já anotada, com a última; o gráfico mostra a escolhida.
@@ -644,7 +710,8 @@ function measuresBlock() {
   const head = `<div class="row between"><b>${t('Medidas')}</b><button class="btn sm ghost" data-act="measEdit">${t('Anotar')}</button></div>`;
   if (!keys.length) {
     return `<div id="measBlock" class="stack meas-block">${head}
-      <p class="small muted">${t('Opcional: braço, peito, coxa e outras, com fita métrica, a cada 2 a 4 semanas. Mostra se o braço cresce enquanto a cintura fica.')}</p></div>`;
+      <p class="small muted">${t('Opcional: braço, peito, coxa e outras, com fita métrica, a cada 2 a 4 semanas. Mostra se o braço cresce enquanto a cintura fica.')}</p>
+      ${proportionsHtml()}</div>`;
   }
   const sel = keys.includes(measSel) ? measSel : (keys.find(k => measureSeries(p, k).length >= 2) || keys[0]);
   const ser = measureSeries(p, sel).slice(-30);
@@ -659,8 +726,39 @@ function measuresBlock() {
     <div class="chips wrap">${keys.map(k => `<button class="chip${k === sel ? ' on' : ''}" data-act="measPick" data-k="${k}" aria-pressed="${k === sel}">${esc(measName(k))} · ${fmt1(toLen(last[k].cm))}</button>`).join('')}</div>
     <p class="small muted">${esc(note)}</p>
     ${ser.length >= 2 ? '<div class="chart" id="msChart"></div>' : ''}
+    ${proportionsHtml()}
   </div>`;
 }
+/** Proporções do corpo com as medidas mais recentes. */
+function proportionsHtml() {
+  const p = profile();
+  const rows = proportions(p);
+  if (!rows.length) return '';
+  const r2 = v => v.toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const cm = v => `${fmt1(toLen(v))}`;
+  const PART = { arm: t('braço'), calf: t('panturrilha'), neck: t('pescoço') };
+  const cls = { good: 'good', mid: '', low: 'warn', warn: 'warn', bad: 'warn' };
+  const row = r => {
+    let name, ref, value;
+    if (r.key === 'whtr') {
+      name = t('Cintura ÷ altura'); value = r2(r.value);
+      ref = { low: t('Abaixo de 0,40: muito baixa.'), good: t('Saudável: abaixo de 0,50.'), warn: t('Acima de 0,50: atenção à gordura na barriga.'), bad: t('Acima de 0,60: risco alto para a saúde.') }[r.status];
+    } else if (r.key === 'whr') {
+      name = t('Cintura ÷ quadril'); value = r2(r.value);
+      ref = r.status === 'good' ? t('Saudável: abaixo de {x} (OMS).', { x: r2(r.lim) }) : t('A partir de {x}, o risco para a saúde aumenta (OMS).', { x: r2(r.lim) });
+    } else if (r.key === 'swr') {
+      name = t('Ombros ÷ cintura'); value = r2(r.value);
+      ref = r.status === 'good' ? t('Perto do "V" clássico (1,6).') : t('O "V" clássico é 1,6: ombros mais largos ou cintura mais fina sobem o número.');
+    } else {
+      name = t('Braço, panturrilha e pescoço'); value = r.parts.map(([, v]) => cm(v)).join(' · ');
+      ref = r.status === 'good' ? t('Equilibrados: o ideal clássico é os três iguais.')
+        : t('Ideal clássico: os três iguais. O {a} está {d} {u} atrás do {b}.', { a: PART[r.lag], b: PART[r.lead], d: cm(r.diff), u: lenUnit() });
+    }
+    return `<div class="item prop"><span class="grow"><span class="t">${name}</span><span class="d">${ref}</span></span><span class="badge ${cls[r.status]}">${value}</span></div>`;
+  };
+  return `<div class="props"><b class="small">${t('Proporções')}</b><div class="list">${rows.map(row).join('')}</div></div>`;
+}
+
 function mountMeasureChart() {
   const box = $('#msChart');
   const k = $('#measBlock .chip.on')?.dataset.k;
@@ -682,7 +780,7 @@ actions.measEdit = () => {
     <form class="stack" data-submit="measSave">
       <p class="small muted">${t('Deixe em branco o que não mediu hoje. Em cinza, a última medida.')}</p>
       <div class="two">${MEASURES.map(([k]) => `<label class="field">${esc(measName(k))} (${lenUnit()})<input type="number" inputmode="decimal" step="any" min="0" name="${k}" placeholder="${prev(k) ? fmt1(toLen(prev(k))) : ''}"></label>`).join('')}</div>
-      <p class="small muted">${t('Fita sem apertar, de preferência de manhã. Braço: contraído, na parte mais grossa. Peito: na altura dos mamilos, depois de soltar o ar. Coxa: no meio, em pé. Panturrilha: na parte mais grossa. Cintura: na altura do umbigo.')}</p>
+      <p class="small muted">${t('Fita sem apertar, de preferência de manhã. Braço: contraído, na parte mais grossa. Peito: na altura dos mamilos, depois de soltar o ar. Ombros: a volta na parte mais larga, braços relaxados. Coxa: no meio, em pé. Panturrilha: na parte mais grossa. Cintura: na altura do umbigo.')}</p>
       <button class="btn primary big">${t('Salvar')}</button>
     </form>`);
 };

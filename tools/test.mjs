@@ -322,6 +322,54 @@ eq([state.goals.groups.Peito.week, state.goals.groups.Costas], [10, { week: 10, 
   state.sessions = keep.s; state.exercises = keep.e; state.gyms = keep.g; state.settings.gym = keep.sg;
 }
 
+// ---- métricas: ritmo de força, proporções, constância, composição no tempo ----
+{
+  const M = await import('../js/metrics.js');
+  const keep = { s: state.sessions, e: state.exercises, c: state.cardio, i: state.intent };
+  const now = new Date(2026, 10, 11, 20);
+  const day = n => new Date(2026, 10, 11 - n, 18).toISOString();
+  // supino subindo 2,5 kg a cada 2 semanas a partir de 80 kg × 5: ~+6% ao mês (ritmo de iniciante)
+  const X = { id: 'x', name: 'X', group: 'Peito', sets: 3, repMin: 5, repMax: 8, step: 2.5 };
+  state.exercises = { x: X };
+  state.sessions = [70, 56, 42, 28, 14, 0].map((n, i) => ({ id: `r${i}`, date: day(n), entries: [{ exId: 'x', sets: [{ w: 80 + 2.5 * i, r: 5 }], flags: [] }] }));
+  const r = M.strengthRate(X, now);
+  eq([r.n, r.weeks, Math.round(r.pct * 10) / 10], [6, 10, 6.3], 'ritmo: % ao mês pela reta dos treinos');
+  eq(M.strengthRate(X, now, 20), null, 'precisa de 4 treinos em 3 semanas');
+  eq(M.expectedRate(60, 0), { range: [0.5, 1.5], by: 'level' }, 'top 40%: 0,5 a 1,5% ao mês');
+  eq(M.expectedRate(null, 3), { range: [3, 6], by: 'time' }, 'sem nível: pelo tempo de treino');
+  eq([M.rateVerdict(-0.5, [1, 2]), M.rateVerdict(0.6, [1, 2]), M.rateVerdict(1.5, [1, 2]), M.rateVerdict(4, [1, 2])], ['flat', 'below', 'ok', 'above']);
+
+  // proporções
+  const pr = M.proportions({ sex: 'm', height: 180, waist: 86, hip: 98, measures: [{ date: day(1), shoulder: 125, arm: 37, calf: 38, neck: 40.5 }] });
+  eq(pr.map(x => x.key), ['whtr', 'whr', 'swr', 'sym'], 'proporções com as medidas que existem');
+  eq([pr[0].status, pr[1].status, pr[2].status], ['good', 'good', 'mid'], '0,48 saudável; 0,88 abaixo de 0,90; 1,45 abaixo do V');
+  eq([pr[3].lag, pr[3].lead, Math.round(pr[3].diff * 10) / 10], ['arm', 'neck', 3.5], 'braço 3,5 cm atrás do pescoço');
+  eq(M.proportions({ sex: 'f', height: 165, waist: 70, hip: 100, shoulder: 105 }).map(x => x.key), ['whtr', 'whr'], 'mulheres: sem V nem simetria');
+
+  // constância: meta de 3 por semana
+  state.intent = { days: 3 };
+  state.cardio = [{ date: day(1), min: 30 }];
+  state.sessions = [];
+  for (let w = 0; w < 6; w++) for (let d = 0; d < 3; d++) if (!(w === 0 && d === 2)) state.sessions.push({ id: `c${w}${d}`, date: new Date(2026, 10, 9 - 7 * w + d * 2, 18).toISOString(), entries: [] });
+  state.sessions.sort((a, b) => (a.date < b.date ? -1 : 1));
+  const c = M.consistency(now);
+  eq([c.cells.length, c.target, c.last4.done, c.last4.planned], [119, 3, 12, 12], '17 semanas; últimas 4 completas com 3 treinos cada');
+  eq(c.streak, 5, '5 semanas seguidas cumprindo a meta; a atual, com 2 de 3, ainda não conta');
+  eq(c.cells.filter(x => x.c && !x.w).length, 1, 'dia só de cardio');
+  state.sessions = keep.s; state.exercises = keep.e; state.cardio = keep.c; state.intent = keep.i;
+}
+{
+  // composição ao longo do tempo: a última pesagem bate com o cartão
+  const M = await import('../js/metrics.js');
+  const p = { sex: 'm', age: 30, height: 178, weight: 82, waist: 85, neck: 38,
+    weights: [{ date: new Date(2026, 9, 1).toISOString(), kg: 85 }, { date: new Date(2026, 10, 1).toISOString(), kg: 82 }],
+    measures: [{ date: new Date(2026, 9, 1).toISOString(), waist: 88, neck: 38 }, { date: new Date(2026, 10, 1).toISOString(), waist: 85, neck: 38 }] };
+  const now = new Date(2026, 10, 11);
+  const h = M.bodyHistory(p, null, 30, now);
+  eq(Math.round(h[1].bf * 10), Math.round((await import('../js/body.js')).bodyComposition(p, null, now).bf * 10), 'último ponto = cartão');
+  eq(h[0].fat > h[1].fat, true, 'perdeu gordura entre as pesagens');
+}
+
 // ---- medidas do corpo ----
 {
   const M = await import('../js/measures.js');

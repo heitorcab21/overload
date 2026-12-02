@@ -1497,7 +1497,6 @@ const ui = {
   "{d} {u} desde {data}": "{d} {u} since {data}",
   "Anotada em {data}. Meça de novo daqui a algumas semanas para ver a evolução.": "Logged on {data}. Measure again in a few weeks to see the trend.",
   "Deixe em branco o que não mediu hoje. Em cinza, a última medida.": "Leave blank what you didn't measure today. In gray, the last measurement.",
-  "Fita sem apertar, de preferência de manhã. Braço: contraído, na parte mais grossa. Peito: na altura dos mamilos, depois de soltar o ar. Coxa: no meio, em pé. Panturrilha: na parte mais grossa. Cintura: na altura do umbigo.": "Tape snug but not tight, ideally in the morning. Arm: flexed, at the thickest part. Chest: at nipple height, after breathing out. Thigh: at the middle, standing. Calf: at the thickest part. Waist: at belly-button height.",
   "Confira: {x}.": "Check: {x}.",
   "Preencha pelo menos uma medida.": "Fill in at least one measurement.",
   "Medidas salvas.": "Measurements saved.",
@@ -1528,6 +1527,53 @@ const ui = {
   "Nível de atleta profissional ou de palco: muito definido. Pede dieta e treino rigorosos; difícil de manter o ano todo.": "Pro athlete or stage level: very lean. Needs strict diet and training; hard to keep all year.",
   "Abdômen aparecendo e boa forma. Saudável e dá para manter com bons hábitos, sem viver de dieta.": "Visible abs and in good shape. Healthy and maintainable with good habits, without living on a diet.",
   "Faixas baseadas nas do American Council on Exercise (ACE). Tocar numa faixa põe a meta no topo dela.": "Ranges based on those of the American Council on Exercise (ACE). Tapping a range sets your goal to its top.",
+  "Fita sem apertar, de preferência de manhã. Braço: contraído, na parte mais grossa. Peito: na altura dos mamilos, depois de soltar o ar. Ombros: a volta na parte mais larga, braços relaxados. Coxa: no meio, em pé. Panturrilha: na parte mais grossa. Cintura: na altura do umbigo.": "Tape snug but not tight, ideally in the morning. Arm: flexed, at the thickest part. Chest: at nipple height, after breathing out. Shoulders: around the widest part, arms relaxed. Thigh: at the middle, standing. Calf: at the thickest part. Waist: at belly-button height.",
+  "para o seu nível (top {n}%)": "for your level (top {n}%)",
+  "para quem treina há {n} meses": "for someone training for {n} months",
+  "acima do esperado": "above expected",
+  "no ritmo": "on pace",
+  "abaixo do esperado": "below expected",
+  "parado": "stalled",
+  "ao mês": "per month",
+  "Nas últimas {n} semanas. Esperado {ref}: {a} a {b}% ao mês.": "Over the last {n} weeks. Expected {ref}: {a} to {b}% per month.",
+  "cardio": "cardio",
+  "Constância": "Consistency",
+  "últimas {n} semanas": "last {n} weeks",
+  "{n} dias de treino nas últimas {w} semanas": "{n} training days in the last {w} weeks",
+  "Só cardio": "Cardio only",
+  "Últimas 4 semanas": "Last 4 weeks",
+  "{n}% do plano": "{n}% of plan",
+  "Média por semana": "Weekly average",
+  "Sequência": "Streak",
+  "semana na meta": "week on goal",
+  "semanas na meta": "weeks on goal",
+  "semana treinando": "week training",
+  "semanas treinando": "weeks training",
+  "Meta: {n} treinos por semana (definida em Metas). Conta um treino por dia.": "Goal: {n} workouts per week (set in Goals). One workout per day counts.",
+  "Defina quantos treinos por semana em Metas para ver quanto do plano você cumpriu.": "Set how many workouts per week in Goals to see how much of the plan you completed.",
+  "Peso": "Weight",
+  "Gordura %": "Body fat %",
+  "Peso e composição": "Weight and composition",
+  "Em kg, desde {data}.": "In kg, since {data}.",
+  "Massa magra e gordura são estimadas em cada pesagem, pela mesma conta do cartão. Medir a cintura de vez em quando deixa as linhas mais precisas.": "Lean mass and fat are estimated at each weigh-in, with the same math as the card. Measuring your waist now and then makes the lines more precise.",
+  "braço": "arm",
+  "panturrilha": "calf",
+  "pescoço": "neck",
+  "Cintura ÷ altura": "Waist ÷ height",
+  "Abaixo de 0,40: muito baixa.": "Below 0.40: very low.",
+  "Saudável: abaixo de 0,50.": "Healthy: below 0.50.",
+  "Acima de 0,50: atenção à gordura na barriga.": "Above 0.50: watch belly fat.",
+  "Acima de 0,60: risco alto para a saúde.": "Above 0.60: high health risk.",
+  "Cintura ÷ quadril": "Waist ÷ hips",
+  "Saudável: abaixo de {x} (OMS).": "Healthy: below {x} (WHO).",
+  "A partir de {x}, o risco para a saúde aumenta (OMS).": "From {x} up, health risk increases (WHO).",
+  "Ombros ÷ cintura": "Shoulders ÷ waist",
+  "Perto do \"V\" clássico (1,6).": "Close to the classic \"V\" (1.6).",
+  "O \"V\" clássico é 1,6: ombros mais largos ou cintura mais fina sobem o número.": "The classic \"V\" is 1.6: wider shoulders or a smaller waist raise the number.",
+  "Braço, panturrilha e pescoço": "Arm, calf and neck",
+  "Equilibrados: o ideal clássico é os três iguais.": "Balanced: the classic ideal is all three equal.",
+  "Ideal clássico: os três iguais. O {a} está {d} {u} atrás do {b}.": "Classic ideal: all three equal. Your {a} is {d} {u} behind your {b}.",
+  "Proporções": "Proportions",
   'Arquivo de backup inválido.': `Invalid backup file.`,
   'O arquivo do Google Drive está corrompido.': `The Google Drive file is corrupted.`,
 };
@@ -1648,7 +1694,10 @@ const help = [
     <ul class="errs">
       <li><b>Lean mass and fat mass</b> are the focus. <b>BMI</b> is shown only as a number: it does not separate muscle from fat.</li>
       <li><b>Estimated body fat</b>: the app combines two estimates. One comes from weight, height, age and sex (BMI, about 5 points of error, minus up to 4 points if you are strong for your weight). The other comes from waist and neck (and hips, for women), with the US Navy formula (about 3.5 points). Each one counts according to its precision: recent measurements count more, and as your weight changes after measuring, they count less. That is why changing only your weight also changes body fat.</li>
-      <li><b>Body weight</b>: the chart sits right below the values. One entry per day.</li>
+      <li><b>Weight and composition</b>: the weight chart has chips to also show lean mass, fat mass and body fat %, estimated at each weigh-in. Above it, how much each one changed since the first weigh-in on the chart. One weight entry per day.</li>
+      <li><b>Proportions</b>: with your measurements, the app shows waist ÷ height (healthy below 0.5), waist ÷ hips (WHO reference) and, for men, shoulders ÷ waist (the classic "V" is 1.6) and arm, calf and neck (the classic ideal is all three equal).</li>
+      <li><b>Strength pace</b>: on each exercise card in Progress, how much your estimated strength rises per month over the last 12 weeks, compared with what is expected for your level (the stronger you are, the slower you progress). It is a rough reference; dieting to lose weight and rest weeks lower the pace.</li>
+      <li><b>Consistency</b>: in Progress, a calendar of the last weeks with training and cardio days, how much of the plan you completed in the last 4 weeks and how many weeks in a row you have hit your weekly workout goal (set in Goals).</li>
       <li><b>Body fat goal</b>: in the "Your body" card, right below the lean and fat mass bar, choose the percentage you want to reach. The app shows the weight to get there while keeping all your current lean mass, how many kg of fat to lose and in how many weeks, at a pace that preserves muscle. The ranges (very low, pro athlete, athletic, slightly above and high) differ for men and women; tap one to use it as your goal.</li>
       <li><b>Measurements</b> (optional): under <b>Log</b>, waist, hips, chest, arm, thigh, calf and neck, with a tape measure. Leave blank what you didn't measure. Tap a measurement to see its chart. Waist, neck and hips also improve the body fat estimate.</li>
       <li><b>Strength level</b>: a <b>radar</b> with the 6 movement patterns (horizontal and vertical push and pull, squat and hip hinge). The left side is the front of the body and the right side the back: the shape shows imbalances. Tap an axis to see the exercise and your percentile. It is your <b>training level</b>: it comes from your sets in the last 60 days (equal sets count as reserve) and compares you with adults of the same sex, age and weight, using the Cooper Institute norms used by the ACSM. Top 10% = stronger than 90% of them.</li>

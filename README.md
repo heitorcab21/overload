@@ -40,6 +40,10 @@ Funciona no navegador do celular, pode ser instalado na tela inicial e roda sem 
 - Toque numa fatia do radar para ver a carga que leva ao top % que você quiser.
 - **Composição corporal** (fórmula da Marinha americana ou pelo IMC, ajustada pela força) e gráfico do peso.
 - **Meta de gordura** (no cartão do corpo): escolha o percentual e veja o peso para chegar lá mantendo a massa magra, com as faixas para homens e mulheres.
+- **Peso e composição**: o gráfico do peso mostra também massa magra, massa gorda e gordura %, estimadas em cada pesagem.
+- **Proporções**: cintura ÷ altura, cintura ÷ quadril, ombros ÷ cintura e simetria de braço, panturrilha e pescoço.
+- **Ritmo de força**: ganho de força por mês em cada exercício, comparado com o esperado para o nível.
+- **Constância**: calendário de treinos, plano cumprido e sequência de semanas.
 - **Medidas com fita** (opcionais): cintura, quadril, peito, braço, coxa, panturrilha e pescoço, com histórico e gráfico de cada uma.
 
 **Treinos e biblioteca**
@@ -127,6 +131,7 @@ O servidor abre em `http://localhost:5173`. Em localhost o service worker fica d
 | `js/logic.js` | Progressão de carga, séries efetivas, metas e estatísticas |
 | `js/shares.js` | Quanto cada série conta para cada músculo nos compostos |
 | `js/plates.js` | Calculadora de anilhas |
+| `js/metrics.js` | Composição ao longo do tempo, ritmo de força, proporções e constância |
 | `js/measures.js` | Medidas do corpo com fita e histórico |
 | `js/duration.js` | Tempo estimado do treino, ajustado ao seu ritmo |
 | `js/loads.js` | Tipo de carga de cada exercício (barra, halteres, polia, máquina...) |
