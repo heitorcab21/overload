@@ -1537,7 +1537,6 @@ const ui = {
   "ao mês": "al mes",
   "Nas últimas {n} semanas. Esperado {ref}: {a} a {b}% ao mês.": "En las últimas {n} semanas. Esperado {ref}: {a} a {b}% al mes.",
   "cardio": "cardio",
-  "Constância": "Constancia",
   "últimas {n} semanas": "últimas {n} semanas",
   "{n} dias de treino nas últimas {w} semanas": "{n} días de entreno en las últimas {w} semanas",
   "Só cardio": "Solo cardio",
@@ -1574,6 +1573,11 @@ const ui = {
   "Equilibrados: o ideal clássico é os três iguais.": "Equilibrados: el ideal clásico es los tres iguales.",
   "Ideal clássico: os três iguais. O {a} está {d} {u} atrás do {b}.": "Ideal clásico: los tres iguales. El {a} está {d} {u} por detrás del {b}.",
   "Proporções": "Proporciones",
+  "Minha constância": "Mi constancia",
+  "{d} de {p} treinos nas últimas 4 semanas": "{d} de {p} entrenos en las últimas 4 semanas",
+  "{n} semana na meta": "{n} semana en la meta",
+  "{n} semanas na meta": "{n} semanas en la meta",
+  "{n} treinos nas últimas 4 semanas": "{n} entrenos en las últimas 4 semanas",
   'Arquivo de backup inválido.': `Archivo de copia no válido.`,
   'O arquivo do Google Drive está corrompido.': `El archivo de Google Drive está dañado.`,
 };
@@ -1697,7 +1701,7 @@ const help = [
       <li><b>Peso y composición</b>: el gráfico del peso tiene chips para ver también la masa magra, la masa grasa y la grasa en %, estimadas en cada pesaje. Arriba, cuánto cambió cada una desde el primer pesaje del gráfico. Un registro de peso por día.</li>
       <li><b>Proporciones</b>: con las medidas, la app muestra cintura ÷ altura (saludable por debajo de 0,5), cintura ÷ cadera (referencia de la OMS) y, para hombres, hombros ÷ cintura (la "V" clásica es 1,6) y brazo, pantorrilla y cuello (el ideal clásico es los tres iguales).</li>
       <li><b>Ritmo de fuerza</b>: en la tarjeta de cada ejercicio en Progreso, cuánto sube tu fuerza estimada por mes en las últimas 12 semanas, comparado con lo esperado para tu nivel (cuanto más fuerte, más despacio se progresa). Es una referencia aproximada; la dieta para perder peso y las semanas de descanso bajan el ritmo.</li>
-      <li><b>Constancia</b>: en Progreso, un calendario de las últimas semanas con los días de entreno y de cardio, cuánto del plan cumpliste en las últimas 4 semanas y cuántas semanas seguidas cumples la meta de entrenos por semana (definida en Metas).</li>
+      <li><b>Mi constancia</b>: en Metas, en el bloque del objetivo, el botón con el calendario naranja abre un calendario de las últimas semanas con los días de entreno y de cardio, cuánto del plan cumpliste en las últimas 4 semanas y cuántas semanas seguidas cumples la meta de entrenos por semana (definida en Metas).</li>
       <li><b>Meta de grasa</b>: en la tarjeta "Tu cuerpo", justo debajo de la barra de masa magra y grasa, elige el porcentaje que quieres alcanzar. La app muestra el peso para llegar manteniendo toda tu masa magra actual, cuántos kg de grasa perder y en cuántas semanas, a un ritmo que preserva músculo. Los rangos (muy bajo, atleta profesional, atlético, ligeramente alto y alto) son distintos para hombres y mujeres; toca uno para usarlo como meta.</li>
       <li><b>Medidas</b> (opcionales): en <b>Anotar</b>, cintura, cadera, pecho, brazo, muslo, pantorrilla y cuello, con cinta. Deja en blanco lo que no mediste. Toca una medida para ver su gráfico. Cintura, cuello y cadera también mejoran la estimación de grasa.</li>
       <li><b>Nivel de fuerza</b>: un <b>radar</b> con los 6 patrones de movimiento (empuje y tracción horizontal y vertical, sentadilla y bisagra de cadera). A la izquierda la parte delantera del cuerpo y a la derecha la trasera: la forma muestra desequilibrios. Toca un eje para ver el ejercicio y tu top. Es tu <b>nivel de entreno</b>: sale de tus series de los últimos 60 días (series iguales cuentan como reserva) y te compara con adultos del mismo sexo, edad y peso, según las normas del Cooper Institute usadas por el ACSM. Top 10% = más fuerte que el 90% de ellos.</li>

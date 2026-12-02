@@ -43,7 +43,7 @@ Funciona no navegador do celular, pode ser instalado na tela inicial e roda sem 
 - **Peso e composição**: o gráfico do peso mostra também massa magra, massa gorda e gordura %, estimadas em cada pesagem.
 - **Proporções**: cintura ÷ altura, cintura ÷ quadril, ombros ÷ cintura e simetria de braço, panturrilha e pescoço.
 - **Ritmo de força**: ganho de força por mês em cada exercício, comparado com o esperado para o nível.
-- **Constância**: calendário de treinos, plano cumprido e sequência de semanas.
+- **Minha constância** (em Metas): calendário de treinos, plano cumprido e sequência de semanas.
 - **Medidas com fita** (opcionais): cintura, quadril, peito, braço, coxa, panturrilha e pescoço, com histórico e gráfico de cada uma.
 
 **Treinos e biblioteca**

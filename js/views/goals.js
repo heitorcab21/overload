@@ -13,6 +13,7 @@ import { toW, fromW, toStep } from '../units.js';
 import { intent, saveIntent, trainedDaysThisWeek, GOAL_IDS } from '../intent.js';
 import { scenarios, judgeGoal } from '../scenarios.js';
 import { bodyMap } from './bodymap.js';
+import { consistencyButton } from './consistency.js';
 import { lgBanner } from './loadgoals.js';
 import { GOAL_PLANS, FOCUS_GROUPS, intentWeekSets, fillPlan, groupScenarios } from '../logic.js';
 
@@ -300,16 +301,20 @@ function intentCard() {
   if (!it) {
     return `<div class="card stack intent-card">
       <p>${t('Diga o seu objetivo e o app monta as metas de séries, cargas e cardio para você.')}</p>
-      <a class="btn primary block" href="#/objetivo/editar">${t('Definir meu objetivo')}</a></div>`;
+      <a class="btn primary block" href="#/objetivo/editar">${t('Definir meu objetivo')}</a>
+      ${consistencyButton()}</div>`;
   }
   const days = trainedDaysThisWeek();
   const focus = (it.focus || []).map(f => t(f)).join(', ');
-  // compacto: uma linha com o objetivo e os treinos da semana, e a barra embaixo
-  return `<a class="card intent-card link-card" href="#/objetivo/editar" aria-label="${t('Mudar objetivo')}">
-    <div class="ic-row"><span class="grow ic-goal"><b>${esc(GOAL_NAME()[it.goal])}</b>${focus ? ` <span class="small muted">· ${esc(focus)}</span>` : ''}</span>
-      <span class="small ic-days">${t('{d}/{n} treinos', { d: days, n: it.days })}</span>${icon.edit}</div>
-    ${meter(days / it.days, days >= it.days)}
-  </a>`;
+  // compacto: uma linha com o objetivo e os treinos da semana, a barra embaixo e, em destaque, "Minha constância"
+  return `<div class="card intent-card">
+    <a class="ic-link link-card" href="#/objetivo/editar" aria-label="${t('Mudar objetivo')}">
+      <div class="ic-row"><span class="grow ic-goal"><b>${esc(GOAL_NAME()[it.goal])}</b>${focus ? ` <span class="small muted">· ${esc(focus)}</span>` : ''}</span>
+        <span class="small ic-days">${t('{d}/{n} treinos', { d: days, n: it.days })}</span>${icon.edit}</div>
+      ${meter(days / it.days, days >= it.days)}
+    </a>
+    ${consistencyButton()}
+  </div>`;
 }
 
 let idraft = null;

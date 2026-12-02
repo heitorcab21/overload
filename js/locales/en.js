@@ -1537,7 +1537,6 @@ const ui = {
   "ao mês": "per month",
   "Nas últimas {n} semanas. Esperado {ref}: {a} a {b}% ao mês.": "Over the last {n} weeks. Expected {ref}: {a} to {b}% per month.",
   "cardio": "cardio",
-  "Constância": "Consistency",
   "últimas {n} semanas": "last {n} weeks",
   "{n} dias de treino nas últimas {w} semanas": "{n} training days in the last {w} weeks",
   "Só cardio": "Cardio only",
@@ -1574,6 +1573,11 @@ const ui = {
   "Equilibrados: o ideal clássico é os três iguais.": "Balanced: the classic ideal is all three equal.",
   "Ideal clássico: os três iguais. O {a} está {d} {u} atrás do {b}.": "Classic ideal: all three equal. Your {a} is {d} {u} behind your {b}.",
   "Proporções": "Proportions",
+  "Minha constância": "My consistency",
+  "{d} de {p} treinos nas últimas 4 semanas": "{d} of {p} workouts in the last 4 weeks",
+  "{n} semana na meta": "{n} week on goal",
+  "{n} semanas na meta": "{n} weeks on goal",
+  "{n} treinos nas últimas 4 semanas": "{n} workouts in the last 4 weeks",
   'Arquivo de backup inválido.': `Invalid backup file.`,
   'O arquivo do Google Drive está corrompido.': `The Google Drive file is corrupted.`,
 };
@@ -1697,7 +1701,7 @@ const help = [
       <li><b>Weight and composition</b>: the weight chart has chips to also show lean mass, fat mass and body fat %, estimated at each weigh-in. Above it, how much each one changed since the first weigh-in on the chart. One weight entry per day.</li>
       <li><b>Proportions</b>: with your measurements, the app shows waist ÷ height (healthy below 0.5), waist ÷ hips (WHO reference) and, for men, shoulders ÷ waist (the classic "V" is 1.6) and arm, calf and neck (the classic ideal is all three equal).</li>
       <li><b>Strength pace</b>: on each exercise card in Progress, how much your estimated strength rises per month over the last 12 weeks, compared with what is expected for your level (the stronger you are, the slower you progress). It is a rough reference; dieting to lose weight and rest weeks lower the pace.</li>
-      <li><b>Consistency</b>: in Progress, a calendar of the last weeks with training and cardio days, how much of the plan you completed in the last 4 weeks and how many weeks in a row you have hit your weekly workout goal (set in Goals).</li>
+      <li><b>My consistency</b>: in Goals, in the goal block, the button with the orange calendar opens a calendar of the last weeks with training and cardio days, how much of the plan you completed in the last 4 weeks and how many weeks in a row you have hit your weekly workout goal (set in Goals).</li>
       <li><b>Body fat goal</b>: in the "Your body" card, right below the lean and fat mass bar, choose the percentage you want to reach. The app shows the weight to get there while keeping all your current lean mass, how many kg of fat to lose and in how many weeks, at a pace that preserves muscle. The ranges (very low, pro athlete, athletic, slightly above and high) differ for men and women; tap one to use it as your goal.</li>
       <li><b>Measurements</b> (optional): under <b>Log</b>, waist, hips, chest, arm, thigh, calf and neck, with a tape measure. Leave blank what you didn't measure. Tap a measurement to see its chart. Waist, neck and hips also improve the body fat estimate.</li>
       <li><b>Strength level</b>: a <b>radar</b> with the 6 movement patterns (horizontal and vertical push and pull, squat and hip hinge). The left side is the front of the body and the right side the back: the shape shows imbalances. Tap an axis to see the exercise and your percentile. It is your <b>training level</b>: it comes from your sets in the last 60 days (equal sets count as reserve) and compares you with adults of the same sex, age and weight, using the Cooper Institute norms used by the ACSM. Top 10% = stronger than 90% of them.</li>
