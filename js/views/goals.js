@@ -92,11 +92,13 @@ function render() {
         <label class="btn sheet-green-soft">${icon.download}${t('Importar planilha')}<input type="file" accept=".csv,text/csv,text/plain" data-change="importGoals" class="sr"></label>
       </div>
       ${intentCard()}
-      ${consistencyButton()}
       ${lgBanner('metas')}
-      <div class="seg" role="tablist">
-        <button role="tab" aria-selected="${isWeek}" class="${isWeek ? 'on' : ''}" data-act="goalMode" data-m="week">${t('Semana')}</button>
-        <button role="tab" aria-selected="${!isWeek}" class="${!isWeek ? 'on' : ''}" data-act="goalMode" data-m="month">${t('30 dias')}</button>
+      <div class="period-box">
+        ${consistencyButton()}
+        <div class="seg" role="tablist">
+          <button role="tab" aria-selected="${isWeek}" class="${isWeek ? 'on' : ''}" data-act="goalMode" data-m="week">${t('Semana')}</button>
+          <button role="tab" aria-selected="${!isWeek}" class="${!isWeek ? 'on' : ''}" data-act="goalMode" data-m="month">${t('30 dias')}</button>
+        </div>
       </div>
       ${gs.length ? bodyMap(gs, isWeek) : ''}
 
