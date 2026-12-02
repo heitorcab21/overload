@@ -998,12 +998,10 @@ body.has-install .w-top { padding-right: 52px; }
 .intent-card .ic { width: 16px; height: 16px; color: var(--muted); flex: none; }
 .intent-card .meter { margin: 0; }
 .intent-card .ic-link { display: grid; gap: 8px; }
-.cons-btn { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; color: var(--ink); border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border-radius: 12px; padding: 8px 10px; }
-.cons-btn .grow { display: grid; gap: 1px; min-width: 0; }
-.cons-btn .small { color: var(--ink-2); }
-.cons-btn .cons-ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); flex: none; }
-.cons-btn .cons-ic .ic { width: 22px; height: 22px; stroke-width: 2.3; }
-.cons-btn > .ic { color: var(--accent); flex: none; }
+.cons-btn { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; color: var(--ink); border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 8px 10px; }
+.cons-btn .cons-ic { display: grid; place-items: center; color: var(--accent); flex: none; }
+.cons-btn .cons-ic .ic { width: 24px; height: 24px; stroke-width: 2.3; color: var(--accent); }
+.cons-btn > .ic { color: var(--muted); flex: none; width: 18px; height: 18px; }
 .est-note { color: var(--ink-2); background: var(--surface-2); border-radius: 10px; padding: 8px 10px; margin: 0; }
 .est-mini { display: block; margin-top: 6px; }
 /* tela do objetivo: cabe mais na tela do celular */

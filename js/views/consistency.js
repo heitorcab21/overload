@@ -4,16 +4,10 @@ import { esc, fmt, fmtDate, icon, actions, sheet } from '../ui.js';
 import { t, tn, locale } from '../i18n.js';
 import { consistency } from '../metrics.js';
 
-/** Botão com o calendário laranja e o resumo das últimas 4 semanas. */
+/** Botão com o calendário laranja; os números ficam na janela. */
 export function consistencyButton() {
-  const c = consistency(new Date());
-  const L = c.last4;
-  const sub = c.target
-    ? `${t('{d} de {p} treinos nas últimas 4 semanas', { d: L.done, p: L.planned })} · ${tn(c.streak, '{n} semana na meta', '{n} semanas na meta')}`
-    : t('{n} treinos nas últimas 4 semanas', { n: L.done });
   return `<button type="button" class="cons-btn" data-act="consistency">
-    <span class="cons-ic">${icon.calendar}</span>
-    <span class="grow"><b>${t('Minha constância')}</b><span class="small">${sub}</span></span>${icon.next}</button>`;
+    <span class="cons-ic">${icon.calendar}</span><b class="grow">${t('Minha constância')}</b>${icon.next}</button>`;
 }
 
 /** Calendário, números e a meta de treinos por semana. */

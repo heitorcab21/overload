@@ -1574,10 +1574,6 @@ const ui = {
   "Ideal clássico: os três iguais. O {a} está {d} {u} atrás do {b}.": "Ideal clásico: los tres iguales. El {a} está {d} {u} por detrás del {b}.",
   "Proporções": "Proporciones",
   "Minha constância": "Mi constancia",
-  "{d} de {p} treinos nas últimas 4 semanas": "{d} de {p} entrenos en las últimas 4 semanas",
-  "{n} semana na meta": "{n} semana en la meta",
-  "{n} semanas na meta": "{n} semanas en la meta",
-  "{n} treinos nas últimas 4 semanas": "{n} entrenos en las últimas 4 semanas",
   'Arquivo de backup inválido.': `Archivo de copia no válido.`,
   'O arquivo do Google Drive está corrompido.': `El archivo de Google Drive está dañado.`,
 };
