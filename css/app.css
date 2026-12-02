@@ -221,6 +221,9 @@ body.no-tabs #view { padding-bottom: calc(170px + var(--safe-b)); }
 }
 .sheet-card h2 { padding-right: 44px; }
 .sheet-x { position: absolute; top: 10px; right: 8px; }
+/* Minha constância: a janela flutua um pouco acima da borda de baixo, com cantos arredondados e margem dos lados */
+.sheet:has(.cons-sheet) { padding: 0 8px calc(20px + var(--safe-b)); }
+.sheet:has(.cons-sheet) .sheet-card { border-radius: 22px; padding-bottom: 18px; }
 
 .toast {
   position: fixed; left: 50%; bottom: calc(var(--tab-h) + var(--safe-b) + 18px); transform: translateX(-50%);

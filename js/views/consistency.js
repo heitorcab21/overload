@@ -16,7 +16,7 @@ function consistencyHtml() {
   const L = c.last4;
   const cells = c.cells.map(x => `<i class="cal-cell${x.w ? ' w' : x.c ? ' c' : ''}${x.future ? ' f' : ''}${x.today ? ' today' : ''}" title="${esc(fmtDate(x.date, false))}${x.w ? ` · ${t('treino')}` : x.c ? ` · ${t('cardio')}` : ''}"></i>`).join('');
   const days = Array.from({ length: 7 }, (_, i) => new Date(2024, 0, 1 + i).toLocaleDateString(locale(), { weekday: 'narrow' })); // 1/1/2024 foi segunda
-  return `<div class="stack">
+  return `<div class="stack cons-sheet">
     <p class="small muted">${t('últimas {n} semanas', { n: c.weekly.length })}</p>
     <div class="cal-wrap"><div class="cal-days small muted">${days.map(d => `<span>${d}</span>`).join('')}</div>
       <div class="cal" role="img" aria-label="${esc(t('{n} dias de treino nas últimas {w} semanas', { n: c.weekly.reduce((a, b) => a + b, 0), w: c.weekly.length }))}">${cells}</div></div>
